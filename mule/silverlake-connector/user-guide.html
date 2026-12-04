@@ -1,0 +1,1456 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User Guide | Silverlake Connector for Mule 4</title>
+<meta name="description" content="Install, configure and use the Silverlake Connector for Mule 4: authentication, the jXchange header, operations, DataWeave request bodies and error handling.">
+<script>try{var t=localStorage.getItem('sl-docs-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/highlight.css">
+</head>
+<body class="page-user-guide">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidenav">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <a class="brand" href="index.html"><img class="brand-mark" src="assets/icon.svg" alt="" width="32" height="32">Silverlake Connector<small>for Mule 4</small></a>
+  <nav class="topnav" aria-label="Documentation">
+    <a href="index.html">Overview</a>
+    <a href="user-guide.html" aria-current="page">User Guide</a>
+    <a href="reference.html">Reference</a>
+    <a href="release-notes.html">Release Notes</a>
+  </nav>
+  <div class="topbar-actions">
+    <button class="icon-btn theme-btn" type="button" aria-label="Switch between light and dark theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidenav" id="sidenav" aria-label="Documentation pages">
+    <h2>Documentation</h2>
+    <ul>
+      <li><a href="index.html">Overview</a></li>
+      <li><a href="user-guide.html" aria-current="page">User Guide</a></li>
+      <li><a href="reference.html">Reference</a></li>
+      <li><a href="release-notes.html">Release Notes</a></li>
+    </ul>
+    <h2>Resources</h2>
+    <ul>
+      <li><a class="ext" href="https://www.mulesoft.com/legal/versioning-back-support-policy#anypoint-connectors">Connector support policy</a></li>
+      <li><a class="ext" href="https://forums.mulesoft.com/spaces/14/anypoint-connectors.html">MuleSoft Forum</a></li>
+      <li><a href="mailto:support@apipeople.com">Contact support</a></li>
+    </ul>
+    <p class="version">Connector version 1.0.0</p>
+  </nav>
+<aside class="pagetoc" aria-label="On this page">
+  <details open><summary>On this page</summary>
+  <ul><li><a href="#overview">Overview</a></li><li><a href="#compatibility">Compatibility</a></li><li><a href="#prerequisites">Prerequisites</a></li><li><a href="#installation">Installation</a></li><li><a href="#configuring-the-connector">Configuring the connector</a><ul><li><a href="#properties">Properties</a></li><li><a href="#configuration-parameters">Configuration parameters</a></li><li><a href="#connection-parameters">Connection parameters</a></li><li><a href="#authentication-types">Authentication types</a></li><li><a href="#jxchange-header-group">jXchange Header group</a></li><li><a href="#error-handling-group">Error Handling group</a></li><li><a href="#security-tls-and-proxy">Security (TLS) and Proxy</a></li><li><a href="#testing-the-connection">Testing the connection</a></li></ul></li><li><a href="#using-operations">Using operations</a><ul><li><a href="#the-dataweave-body-pattern">The DataWeave-body pattern</a></li><li><a href="#character-encoding">Character encoding</a></li><li><a href="#operation-categories">Operation categories</a></li><li><a href="#output-and-attributes">Output and attributes</a></li><li><a href="#worked-example-account-balance-inquiry">Worked example: Account Balance Inquiry</a></li><li><a href="#search-operations">Search operations</a></li></ul></li><li><a href="#error-handling">Error handling</a><ul><li><a href="#how-a-fault-is-classified">How a fault is classified</a></li><li><a href="#handling-errors-in-a-flow">Handling errors in a flow</a></li></ul></li><li><a href="#troubleshooting-and-debug-logging">Troubleshooting and debug logging</a></li><li><a href="#known-limitations">Known limitations</a></li></ul>
+  </details>
+</aside>
+
+  <main id="content">
+<article class="doc">
+  <div class="breadcrumb"><a href="index.html">Silverlake Connector</a> / User Guide</div>
+  <h1 class="doc-title">Silverlake Connector User Guide</h1>
+  <div class="doc-meta"><span class="chip">Connector version <strong>1.0.0</strong></span><span class="chip">Mule <strong>4.11.0+</strong></span></div>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>This guide covers installing, configuring, and using the Silverlake Connector for Mule 4.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="overview"><a class="anchor" href="#overview"></a>Overview</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>JHA <strong>Silverlake</strong> is Jack Henry&#8217;s core banking system for commercial banks. <strong>jXchange</strong> is Jack
+Henry&#8217;s SOAP service layer in front of it: every business function — reading an account balance,
+searching transaction history, adding a customer, opening an account, moving money — is a named
+jXchange service such as <code>AcctBalInq</code>, <code>AcctHistSrch</code>, <code>CustAdd</code> or <code>XferAdd</code>.</p>
+</div>
+<div class="paragraph">
+<p>The connector exposes those services as DataSense-typed Mule operations. For each operation you:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Choose an <strong>Object Type</strong> (the jXchange service, e.g. <code>AcctBalInq</code>) from a dropdown.</p>
+</li>
+<li>
+<p>Provide the <strong>Request Body</strong> as DataWeave producing the typed request XML — <em>without</em> the SOAP envelope or the jXchange message header.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The connector then adds the jXchange header from the configuration and the authentication
+(WS-Security UsernameToken or an OAuth2 bearer token), POSTs the SOAP envelope to the endpoint with the
+right <code>SOAPAction</code>, and returns the unwrapped response body. DataSense types both the request and the
+response, so the DataWeave editor autocompletes against the real jXchange schema.</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>Object Type dropdown ──► DataSense request schema
+                              │
+                              ▼
+              DataWeave produces &lt;AcctBalInq&gt;…&lt;/AcctBalInq&gt;
+                              │
+                              ▼
+   connector injects MsgRqHdr + authentication, POSTs to the endpoint
+                              │
+                              ▼
+     returns &lt;AcctBalInqResponse&gt;…&lt;/…&gt; (DataSense-typed) + status/headers as attributes</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="compatibility"><a class="anchor" href="#compatibility"></a>Compatibility</h2>
+<div class="sectionbody">
+<div class="table-wrap"><table class="tableblock frame-all grid-all fit-content spread">
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Connector</th>
+<th class="tableblock halign-left valign-top">Mule runtime</th>
+<th class="tableblock halign-left valign-top">Java</th>
+<th class="tableblock halign-left valign-top">jXchange schema baseline</th>
+<th class="tableblock halign-left valign-top">Deployment targets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.0.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4.11.0 or later (Enterprise); 4.11.7 or later recommended</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">17, 21</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JHA TPG R2026.0.01</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Mule standalone, CloudHub, CloudHub 2.0</p></td>
+</tr>
+</tbody>
+</table></div>
+<div class="paragraph">
+<p>Supported external system: JHA Silverlake core accessed through the jXchange SOAP (TPG 2008
+namespace) service gateway, over HTTPS.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="prerequisites"><a class="anchor" href="#prerequisites"></a>Prerequisites</h2>
+<div class="sectionbody">
+<div class="table-wrap"><table class="tableblock frame-all grid-all fit-content spread">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Requirement</th>
+<th class="tableblock halign-left valign-top">Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Mule runtime</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4.11.0 or later; 4.11.7 or later recommended (see <a href="#known-limitations">Known limitations</a>)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Java</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">17 or 21</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MuleSoft license</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Enterprise; evaluation licenses are accepted</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">jXchange endpoint</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An HTTPS JHA Silverlake jXchange SOAP service URL</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Credentials</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Either WS-Security username/password, <strong>or</strong> OAuth2 signed-JWT client credentials (client ID, audience, signing-gateway URL and gateway credentials) issued by the institution / JHA</p></td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Important</div>
+</td>
+<td class="content">
+<div class="paragraph">
+<p><strong>HTTPS is mandatory.</strong> The connector rejects <code>http://</code> base URLs because the credentials (or the
+bearer token) would otherwise travel unencrypted.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="installation"><a class="anchor" href="#installation"></a>Installation</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Add the connector to your Mule application&#8217;s <code>pom.xml</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="xml"><span class="nt">&lt;dependency&gt;</span>
+    <span class="nt">&lt;groupId&gt;</span>com.apipeople.connectors<span class="nt">&lt;/groupId&gt;</span>
+    <span class="nt">&lt;artifactId&gt;</span>mule4-silverlake-connector<span class="nt">&lt;/artifactId&gt;</span>
+    <span class="nt">&lt;version&gt;</span>1.0.0<span class="nt">&lt;/version&gt;</span>
+    <span class="nt">&lt;classifier&gt;</span>mule-plugin<span class="nt">&lt;/classifier&gt;</span>
+<span class="nt">&lt;/dependency&gt;</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>In Anypoint Studio, open the <strong>Mule Palette</strong>, click <strong>Search in Exchange</strong>, search for
+"Silverlake", select the connector and click <strong>Add</strong>, then <strong>Finish</strong>:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<a class="image-link" href="images/exchange-search.png" title="Open full size"><img src="images/exchange-search.png" alt="Adding the Silverlake Connector from Exchange in Anypoint Studio" width="1182" height="591" loading="lazy"></a>
+</div>
+</div>
+<div class="paragraph">
+<p>The <strong>Silverlake</strong> module then appears in the Mule Palette with its seven operations:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<a class="image-link" href="images/studio-palette.png" title="Open full size"><img src="images/studio-palette.png" alt="Silverlake operations in the Mule Palette" width="505" height="530" loading="lazy"></a>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="configuring-the-connector"><a class="anchor" href="#configuring-the-connector"></a>Configuring the connector</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A <code>&lt;silverlake:config&gt;</code> holds what every operation shares — the jXchange header, error handling and the
+response timeout — and one <code>&lt;silverlake:connection&gt;</code> with what is needed to reach and authenticate to
+jXchange (endpoint, authentication, timeouts, TLS, proxy).</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="xml"><span class="nt">&lt;silverlake:config</span> <span class="na">name=</span><span class="s">"Silverlake_Config"</span>
+                   <span class="na">auditUsrId=</span><span class="s">"${silverlake.auditUsrId}"</span>
+                   <span class="na">auditWsId=</span><span class="s">"${silverlake.auditWsId}"</span>
+                   <span class="na">responseTimeout=</span><span class="s">"60"</span> <span class="na">responseTimeoutUnit=</span><span class="s">"SECONDS"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;silverlake:connection</span> <span class="na">baseUrl=</span><span class="s">"${silverlake.baseUrl}"</span><span class="nt">&gt;</span>
+        <span class="nt">&lt;tls:context&gt;</span>
+            <span class="nt">&lt;tls:trust-store/&gt;</span>  <span class="c">&lt;!-- no path: the JVM default trust store --&gt;</span>
+        <span class="nt">&lt;/tls:context&gt;</span>
+        <span class="nt">&lt;silverlake:authentication&gt;</span>
+            <span class="nt">&lt;silverlake:username-and-password</span> <span class="na">username=</span><span class="s">"${silverlake.username}"</span>
+                                              <span class="na">password=</span><span class="s">"${secure::silverlake.password}"</span><span class="nt">/&gt;</span>
+        <span class="nt">&lt;/silverlake:authentication&gt;</span>
+    <span class="nt">&lt;/silverlake:connection&gt;</span>
+<span class="nt">&lt;/silverlake:config&gt;</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>In Studio, create the configuration from <strong>Global Elements &gt; Create &gt; Connector Configuration &gt;
+Silverlake Config*. The *General</strong> tab holds the connection: Base URL, Authentication Type and the
+credentials for the chosen type.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<a class="image-link" href="images/config-username-password.png" title="Open full size"><img src="images/config-username-password.png" alt="Silverlake Config General tab with Username and password authentication" width="667" height="897" loading="lazy"></a>
+</div>
+</div>
+<div class="sect2">
+<h3 id="properties"><a class="anchor" href="#properties"></a>Properties</h3>
+<div class="paragraph">
+<p>Keep environment-specific values in a properties file and credentials in a secure properties file, and
+reference them with <code>${...}</code> and <code>${secure::...}</code>. For example, <code>src/main/resources/config.yaml</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="yaml"><span class="na">silverlake</span><span class="pi">:</span>
+  <span class="na">baseUrl</span><span class="pi">:</span> <span class="s2">"</span><span class="s">https://silverlake.example.com/JXchangeHubService.asmx"</span>
+  <span class="na">username</span><span class="pi">:</span> <span class="s2">"</span><span class="s">your-jxchange-user"</span>
+  <span class="na">auditUsrId</span><span class="pi">:</span> <span class="s2">"</span><span class="s">AUDITUSER"</span>
+  <span class="na">auditWsId</span><span class="pi">:</span> <span class="s2">"</span><span class="s">WS-EXAMPLE"</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>and in the secure properties file (encrypted with the Mule Secure Configuration Properties module):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="yaml"><span class="na">silverlake</span><span class="pi">:</span>
+  <span class="na">password</span><span class="pi">:</span> <span class="s2">"</span><span class="s">![encrypted</span><span class="nv"> </span><span class="s">value]"</span></code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="xml"><span class="nt">&lt;configuration-properties</span> <span class="na">file=</span><span class="s">"config.yaml"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;secure-properties:config</span> <span class="na">name=</span><span class="s">"Secure_Properties"</span> <span class="na">file=</span><span class="s">"secure.yaml"</span> <span class="na">key=</span><span class="s">"${secure.key}"</span><span class="nt">/&gt;</span></code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="configuration-parameters"><a class="anchor" href="#configuration-parameters"></a>Configuration parameters</h3>
+<div class="table-wrap"><table class="tableblock frame-all grid-all fit-content spread">
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Parameter (XML)</th>
+<th class="tableblock halign-left valign-top">Display name</th>
+<th class="tableblock halign-left valign-top">Default</th>
+<th class="tableblock halign-left valign-top">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">jXchange header fields</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">jXchange Header</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">jXchange Config tab. See <a href="#jxchange-header-group">jXchange Header group</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>useBuiltInDefaults</code>, <code>&lt;silverlake:error-code-mappings&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Error Handling</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>true</code>, none</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">jXchange Config tab. See <a href="#error-handling-group">Error Handling group</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>responseTimeout</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Response Timeout</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>60</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">How long operations wait for the jXchange response (Advanced tab). Every operation can override it.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>responseTimeoutUnit</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Response Timeout Unit</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SECONDS</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>java.util.concurrent.TimeUnit</code> value</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>encoding</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Encoding</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the application&#8217;s default encoding</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Encoding of request bodies that do not say which one they use (Advanced tab). Every operation can override it. See <a href="#character-encoding">Character encoding</a>.</p></td>
+</tr>
+</tbody>
+</table></div>
+<div class="paragraph">
+<p>The configuration&#8217;s <strong>Advanced</strong> tab holds the response timeout and the encoding:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<a class="image-link" href="images/config-advanced.png" title="Open full size"><img src="images/config-advanced.png" alt="Silverlake Config Advanced tab" width="542" height="714" loading="lazy"></a>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="connection-parameters"><a class="anchor" href="#connection-parameters"></a>Connection parameters</h3>
+<div class="table-wrap"><table class="tableblock frame-all grid-all fit-content spread">
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Parameter (XML)</th>
+<th class="tableblock halign-left valign-top">Display name</th>
+<th class="tableblock halign-left valign-top">Required</th>
+<th class="tableblock halign-left valign-top">Default</th>
+<th class="tableblock halign-left valign-top">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>baseUrl</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Base URL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">jXchange SOAP endpoint. <strong>Must be HTTPS.</strong> e.g. <code>https://silverlake.example.com/JXchangeHubService.asmx</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;silverlake:authentication&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Authentication Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">One of the <a href="#authentication-types">authentication types</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>connectionTimeout</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Connection Timeout</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>30</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Maximum time to open a connection; also the idle time after which an unused socket is closed, and the response timeout of the OAuth2 gateway and token calls (Advanced tab)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>connectionTimeoutUnit</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Connection Timeout Unit</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SECONDS</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Advanced tab</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;tls:context&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TLS Configuration</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Security tab. jXchange is HTTPS-only, so a TLS context is required; <code>&lt;tls:trust-store/&gt;</code> without a path uses the JVM default trust store — see <a href="#security-tls-and-proxy">Security (TLS) and Proxy</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>proxyHost</code>, <code>proxyPort</code>, <code>proxyUsername</code>, <code>proxyPassword</code>, <code>nonProxyHosts</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Proxy</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">no proxy, port <code>8080</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Proxy tab</p></td>
+</tr>
+</tbody>
+</table></div>
+<div class="paragraph">
+<p>The connection is cached: each configuration creates one connection that all its operations share
+(<code>&lt;pooling-profile&gt;</code> is not supported). It works with the standard <code>&lt;reconnection&gt;</code> strategies: <code>SILVERLAKE:CONNECTIVITY</code> and <code>SILVERLAKE:RETRYABLE</code> extend
+<code>MULE:CONNECTIVITY</code>, so reconnection applies automatically.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="authentication-types"><a class="anchor" href="#authentication-types"></a>Authentication types</h3>
+<div class="paragraph">
+<p><strong>Username and password (WS-Security UsernameToken)</strong> — the credentials are placed in a
+<code>&lt;wsse:Security&gt;</code> header on every request.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="xml"><span class="nt">&lt;silverlake:authentication&gt;</span>
+    <span class="nt">&lt;silverlake:username-and-password</span> <span class="na">username=</span><span class="s">"${silverlake.username}"</span> <span class="na">password=</span><span class="s">"${secure::silverlake.password}"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/silverlake:authentication&gt;</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><strong>OAuth 2 with signed JWT (client credentials, <code>private_key_jwt</code>)</strong> — the connector asks a signing
+gateway for a signed client assertion (call 1), exchanges it at the OIDC token endpoint for an access
+token (call 2), and sends <code>Authorization: Bearer &lt;token&gt;</code> on every jXchange call (no WS-Security header).
+The token is cached once per configuration and refreshed before it expires. If jXchange
+rejects a token with an authentication fault (for example because it was revoked), the connector drops
+it from the cache so the next request obtains a new one.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="xml"><span class="nt">&lt;silverlake:authentication&gt;</span>
+    <span class="nt">&lt;silverlake:oauth-2-with-signed-jwt</span> <span class="na">clientId=</span><span class="s">"${silverlake.oauth.clientId}"</span>
+                                        <span class="na">audience=</span><span class="s">"${silverlake.oauth.audience}"</span>
+                                        <span class="na">tokenUrl=</span><span class="s">"${silverlake.oauth.tokenUrl}"</span>
+                                        <span class="na">scope=</span><span class="s">"https://jackhenry.com/jx/service-gateway.write"</span>
+                                        <span class="na">ttlSeconds=</span><span class="s">"3600"</span>
+                                        <span class="na">tokenRetrieval=</span><span class="s">"LAZY"</span>
+                                        <span class="na">gatewayUrl=</span><span class="s">"${silverlake.oauth.gatewayUrl}"</span><span class="nt">&gt;</span>
+        <span class="nt">&lt;silverlake:gateway-auth&gt;</span>
+            <span class="nt">&lt;silverlake:basic</span> <span class="na">username=</span><span class="s">"${silverlake.oauth.gatewayUsername}"</span>
+                              <span class="na">password=</span><span class="s">"${secure::silverlake.oauth.gatewayPassword}"</span><span class="nt">/&gt;</span>
+        <span class="nt">&lt;/silverlake:gateway-auth&gt;</span>
+    <span class="nt">&lt;/silverlake:oauth-2-with-signed-jwt&gt;</span>
+<span class="nt">&lt;/silverlake:authentication&gt;</span></code></pre>
+</div>
+</div>
+<div class="table-wrap"><table class="tableblock frame-all grid-all fit-content spread">
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Parameter</th>
+<th class="tableblock halign-left valign-top">Required</th>
+<th class="tableblock halign-left valign-top">Default</th>
+<th class="tableblock halign-left valign-top">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>clientId</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">OAuth2 <code>client_id</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>audience</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Becomes the token&#8217;s <code>aud</code> claim, validated by jXchange</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>tokenUrl</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>audience + "/token"</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">OIDC token endpoint (call 2); must be <code>https</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scope</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>https://jackhenry.com/jx/service-gateway.write</code></p></td>
+<td class="tableblock halign-left valign-top"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ttlSeconds</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>3600</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Lifetime of the signed assertion requested from the gateway</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>tokenRetrieval</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LAZY</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LAZY</code> refreshes on demand; <code>BACKGROUND</code> refreshes proactively on a scheduler</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>gatewayUrl</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Signing-gateway endpoint; must be <code>https</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;silverlake:gateway-auth&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>basic</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;silverlake:basic username password/&gt;</code> or <code>&lt;silverlake:header headerName headerValue/&gt;</code></p></td>
+</tr>
+</tbody>
+</table></div>
+<div class="paragraph">
+<p>Required OAuth fields are validated when the connection is created, with a message that names the
+missing field.</p>
+</div>
+<div class="paragraph">
+<p>In Studio, choose <strong>Oauth 2 with signed jwt</strong> as the Authentication Type. The OAuth fields appear on the
+connection&#8217;s General tab. With <strong>Gateway Auth Type</strong> set to <strong>Basic</strong>, the connector authenticates to the
+signing gateway with a username and password:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<a class="image-link" href="images/config-oauth2-basic.png" title="Open full size"><img src="images/config-oauth2-basic.png" alt="OAuth 2 with signed JWT Basic gateway authentication" width="652" height="1001" loading="lazy"></a>
+</div>
+</div>
+<div class="paragraph">
+<p>If the signing gateway expects an API key instead, set <strong>Gateway Auth Type</strong> to <strong>Header</strong> and enter the
+header name and value:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="xml"><span class="nt">&lt;silverlake:gateway-auth&gt;</span>
+    <span class="nt">&lt;silverlake:header</span> <span class="na">headerName=</span><span class="s">"X-API-Key"</span> <span class="na">headerValue=</span><span class="s">"${secure::silverlake.oauth.gatewayApiKey}"</span><span class="nt">/&gt;</span>
+<span class="nt">&lt;/silverlake:gateway-auth&gt;</span></code></pre>
+</div>
+</div>
+<div class="imageblock">
+<div class="content">
+<a class="image-link" href="images/config-oauth2-header.png" title="Open full size"><img src="images/config-oauth2-header.png" alt="OAuth 2 with signed JWT Header gateway authentication with X-API-Key" width="746" height="986" loading="lazy"></a>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="jxchange-header-group"><a class="anchor" href="#jxchange-header-group"></a>jXchange Header group</h3>
+<div class="paragraph">
+<p>These fields populate the jXchange <code>MsgRqHdr</code> (or <code>SrchMsgRqHdr</code> for <code>*Srch</code> operations) injected
+into <strong>every</strong> request, so you configure them once on the <code>&lt;silverlake:config&gt;</code> element rather than per
+operation. In Anypoint Studio they are on the configuration&#8217;s <strong>jXchange Config</strong> tab.</p>
+</div>
+<div class="paragraph">
+<p>All of them are optional. A field left empty is not sent in the header. Test Connection does not use
+them.</p>
+</div>
+<div class="table-wrap"><table class="tableblock frame-all grid-all fit-content spread">
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Parameter (XML)</th>
+<th class="tableblock halign-left valign-top">Display name</th>
+<th class="tableblock halign-left valign-top">Maps to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>auditUsrId</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Audit User ID</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AuditUsrId</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>auditWsId</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Audit Workstation ID</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AuditWsId</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>jxVer</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JX Version</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>JxVer</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>authenUsrId</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Authenticated User ID</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>AuthenUsrId</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>consumerName</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Consumer Name</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ConsumerName</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>consumerProd</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Consumer Product</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ConsumerProd</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>instRtId</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Institution Routing ID</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>InstRtId</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>instEnv</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Institution Environment</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>InstEnv</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>validConsmName</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Valid Consumer Name</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ValidConsmName</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>validConsmProd</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Valid Consumer Product</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ValidConsmProd</code></p></td>
+</tr>
+</tbody>
+</table></div>
+<div class="imageblock">
+<div class="content">
+<a class="image-link" href="images/config-jxchange.png" title="Open full size"><img src="images/config-jxchange.png" alt="jXchange Config tab with the jXchange Header and Error Handling groups" width="542" height="722" loading="lazy"></a>
+</div>
+</div>
+<div class="paragraph">
+<p>You can still set per-request correlation fields (<code>BusCorrelId</code>, <code>WorkflowCorrelId</code>, <code>jXLogTrackingId</code>)
+inside an operation&#8217;s <code>MsgRqHdr</code> body block when DataSense exposes them. When the connector merges the
+two, it follows these rules:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>A field set on the configuration replaces the same field in the request body. A field left empty on the configuration keeps the request body&#8217;s value.</p>
+</li>
+<li>
+<p><code>jXLogTrackingId</code> comes from the request body; when it is absent or empty the connector generates a UUID.</p>
+</li>
+<li>
+<p>Each header field is sent once, in the order the jXchange schema defines. If the request body repeats a field, the first occurrence is used.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="error-handling-group"><a class="anchor" href="#error-handling-group"></a>Error Handling group</h3>
+<div class="paragraph">
+<p>Both fields are optional and are on the <strong>jXchange Config</strong> tab. Leaving the group untouched keeps the
+default behaviour described in <a href="#error-handling">Error handling</a>, which also explains how faults are
+classified.</p>
+</div>
+<div class="table-wrap"><table class="tableblock frame-all grid-all fit-content spread">
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Parameter (XML)</th>
+<th class="tableblock halign-left valign-top">Display name</th>
+<th class="tableblock halign-left valign-top">Default</th>
+<th class="tableblock halign-left valign-top">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;silverlake:error-code-mappings&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Error Code Mappings</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Map a jXchange <code>ErrCode</code> (glob <code>9*</code> allowed) to a <code>SILVERLAKE</code> error type; value <code>TYPE</code> or <code>TYPE|descRegex</code>. First match wins.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>useBuiltInDefaults</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use Built-In Defaults</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>true</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Field-level faults (with <code>ErrElem</code>) and <code>Client</code> faults → <code>VALIDATION</code>; <code>Server</code> faults without detail → <code>BUSINESS_RULE</code>. WS-Security faults are always <code>AUTHENTICATION</code>.</p></td>
+</tr>
+</tbody>
+</table></div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="xml"><span class="nt">&lt;silverlake:config</span> <span class="na">name=</span><span class="s">"Silverlake_Config"</span> <span class="na">auditUsrId=</span><span class="s">"AUDITUSER"</span> <span class="na">auditWsId=</span><span class="s">"WS-EXAMPLE"</span> <span class="na">useBuiltInDefaults=</span><span class="s">"true"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;silverlake:connection</span> <span class="na">baseUrl=</span><span class="s">"…"</span><span class="nt">&gt;</span>
+        <span class="nt">&lt;tls:context&gt;&lt;tls:trust-store/&gt;&lt;/tls:context&gt;</span>
+        <span class="nt">&lt;silverlake:authentication&gt;</span>…<span class="nt">&lt;/silverlake:authentication&gt;</span>
+    <span class="nt">&lt;/silverlake:connection&gt;</span>
+    <span class="nt">&lt;silverlake:error-code-mappings&gt;</span>
+        <span class="nt">&lt;silverlake:error-code-mapping</span> <span class="na">key=</span><span class="s">"9001"</span> <span class="na">value=</span><span class="s">"NOT_FOUND"</span><span class="nt">/&gt;</span>
+        <span class="nt">&lt;silverlake:error-code-mapping</span> <span class="na">key=</span><span class="s">"5*"</span>   <span class="na">value=</span><span class="s">"VALIDATION"</span><span class="nt">/&gt;</span>
+        <span class="nt">&lt;silverlake:error-code-mapping</span> <span class="na">key=</span><span class="s">"5001"</span> <span class="na">value=</span><span class="s">"BUSINESS_RULE|(?i)closed"</span><span class="nt">/&gt;</span>
+        <span class="nt">&lt;silverlake:error-code-mapping</span> <span class="na">key=</span><span class="s">"7001"</span> <span class="na">value=</span><span class="s">"RETRYABLE"</span><span class="nt">/&gt;</span>
+    <span class="nt">&lt;/silverlake:error-code-mappings&gt;</span>
+<span class="nt">&lt;/silverlake:config&gt;</span></code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="security-tls-and-proxy"><a class="anchor" href="#security-tls-and-proxy"></a>Security (TLS) and Proxy</h3>
+<div class="paragraph">
+<p>A TLS context on the <strong>Security</strong> tab is required. A trust store without a path,
+<code>&lt;tls:context&gt;&lt;tls:trust-store/&gt;&lt;/tls:context&gt;</code>, trusts the JVM&#8217;s CA bundle. <code>&lt;tls:context/&gt;</code> on its own is not
+valid — Mule&#8217;s TLS schema requires a child element — and the file needs the <code>tls</code> namespace
+(<code>xmlns:tls="http://www.mulesoft.org/schema/mule/tls"</code>). To use a private CA, pin a
+trust store, or present a client certificate (mutual TLS), give the stores a path:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="xml"><span class="nt">&lt;silverlake:connection</span> <span class="na">baseUrl=</span><span class="s">"https://jx.internal.bank.example/jxchange"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;tls:context&gt;</span>
+        <span class="nt">&lt;tls:trust-store</span> <span class="na">path=</span><span class="s">"jxchange-truststore.jks"</span> <span class="na">password=</span><span class="s">"${secure::truststore.password}"</span> <span class="na">type=</span><span class="s">"jks"</span><span class="nt">/&gt;</span>
+        <span class="nt">&lt;tls:key-store</span> <span class="na">path=</span><span class="s">"client.p12"</span> <span class="na">type=</span><span class="s">"pkcs12"</span> <span class="na">password=</span><span class="s">"${secure::keystore.password}"</span>
+                       <span class="na">keyPassword=</span><span class="s">"${secure::key.password}"</span><span class="nt">/&gt;</span>
+    <span class="nt">&lt;/tls:context&gt;</span>
+    <span class="nt">&lt;silverlake:authentication&gt;</span>…<span class="nt">&lt;/silverlake:authentication&gt;</span>
+<span class="nt">&lt;/silverlake:connection&gt;</span></code></pre>
+</div>
+</div>
+<div class="imageblock">
+<div class="content">
+<a class="image-link" href="images/config-tls.png" title="Open full size"><img src="images/config-tls.png" alt="Connection Security tab with a trust store" width="751" height="987" loading="lazy"></a>
+</div>
+</div>
+<div class="paragraph">
+<p>To route through an HTTP proxy, set the fields on the <strong>Proxy</strong> tab (<code>proxyHost</code> empty means no
+proxy). The proxy applies to the jXchange calls and, with OAuth2, to the gateway and token calls.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<a class="image-link" href="images/config-proxy.png" title="Open full size"><img src="images/config-proxy.png" alt="Connection Proxy tab" width="660" height="1012" loading="lazy"></a>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="testing-the-connection"><a class="anchor" href="#testing-the-connection"></a>Testing the connection</h3>
+<div class="paragraph">
+<p><strong>Test Connection</strong> sends a read-only <code>SvcDictSrch</code> (with <code>MaxRec = 0</code>) through the full
+authentication path, so a wrong password or a rejected token fails the test, not only an unreachable
+host. With OAuth2 the token is obtained first, so token-endpoint and gateway problems are reported too.</p>
+</div>
+<div class="paragraph">
+<p>The test does not use the configuration&#8217;s jXchange header (a connection cannot see the configuration).
+If jXchange rejects the header-less probe at its application layer — a fault carrying jXchange error
+records, which it only produces after accepting the credentials — the test passes. A WS-Security fault,
+a network error, or a fault without error records fails it.</p>
+</div>
+<div class="paragraph">
+<p>Click <strong>Test Connection&#8230;&#8203;</strong> in the Global Element Properties dialog:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<a class="image-link" href="images/test-connection-success.png" title="Open full size"><img src="images/test-connection-success.png" alt="Test connection successful" width="588" height="845" loading="lazy"></a>
+</div>
+</div>
+<div class="paragraph">
+<p>A rejected credential shows the jXchange fault:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<a class="image-link" href="images/test-connection-failed.png" title="Open full size"><img src="images/test-connection-failed.png" alt="Test connection failed with a WS-Security fault" width="712" height="842" loading="lazy"></a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="using-operations"><a class="anchor" href="#using-operations"></a>Using operations</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="the-dataweave-body-pattern"><a class="anchor" href="#the-dataweave-body-pattern"></a>The DataWeave-body pattern</h3>
+<div class="paragraph">
+<p>Every operation takes:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Object Type</strong> (<code>objectType</code>) — the jXchange service key, chosen from a DataSense dropdown.</p>
+</li>
+<li>
+<p><strong>Request Body</strong> (<code>body</code>) — DataWeave that produces the request XML for that service, <strong>without the SOAP envelope</strong> and without the jXchange header (the connector injects those).</p>
+</li>
+<li>
+<p><strong>Response Timeout</strong> / <strong>Response Timeout Unit</strong> (Advanced tab, optional) — override the configuration&#8217;s response timeout for this call.</p>
+</li>
+<li>
+<p><strong>Encoding</strong> (Advanced tab, optional) — overrides the configuration&#8217;s Encoding for this call.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Drag an operation from the palette into a flow, select the configuration, then choose the jXchange
+service in <strong>Object Type</strong>:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<a class="image-link" href="images/operation-object-type.png" title="Open full size"><img src="images/operation-object-type.png" alt="Object Type dropdown listing jXchange services" width="1557" height="1037" loading="lazy"></a>
+</div>
+</div>
+<div class="paragraph">
+<p>DataSense then shows the request structure of the chosen service in the <strong>Input</strong> tab, so the DataWeave
+editor of <strong>Request Body</strong> can suggest its fields:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<a class="image-link" href="images/operation-input-metadata.png" title="Open full size"><img src="images/operation-input-metadata.png" alt="DataSense request structure for Account Balance Inquiry" width="1860" height="517" loading="lazy"></a>
+</div>
+</div>
+<div class="paragraph">
+<p>The operation&#8217;s <strong>Advanced</strong> tab overrides the response timeout and encoding for this call and sets the
+reconnection strategy:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<a class="image-link" href="images/operation-advanced.png" title="Open full size"><img src="images/operation-advanced.png" alt="Operation Advanced tab" width="1860" height="517" loading="lazy"></a>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="character-encoding"><a class="anchor" href="#character-encoding"></a>Character encoding</h3>
+<div class="paragraph">
+<p>jXchange always receives UTF-8 (<code>Content-Type: text/xml; charset=UTF-8</code>); the jXchange WSDLs and XSDs
+are UTF-8. The request body can be in any encoding. The connector decodes it using the first of:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>a byte-order mark;</p>
+</li>
+<li>
+<p>the body&#8217;s own <code>&lt;?xml … encoding="…"?&gt;</code> declaration — DataWeave writes one naming the encoding of <code>output application/xml encoding="…"</code>;</p>
+</li>
+<li>
+<p>the operation&#8217;s <strong>Encoding</strong>, else the configuration&#8217;s <strong>Encoding</strong>, else the application&#8217;s default encoding.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>The charset Mule attaches to the message is not used: Mule often labels a message with the application&#8217;s
+default encoding whatever its bytes are.</p>
+</div>
+<div class="paragraph">
+<p>An encoding the JVM does not support fails the operation with <code>SILVERLAKE:VALIDATION</code> before anything is
+sent. Responses are decoded with the charset in jXchange&#8217;s <code>Content-Type</code> header, or the response&#8217;s XML
+declaration when the header has none. The operation output does not depend on either.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="operation-categories"><a class="anchor" href="#operation-categories"></a>Operation categories</h3>
+<div class="paragraph">
+<p>Operations are grouped into 7 categories. Each category is one Mule operation element; the specific
+jXchange service is selected via the <code>objectType</code> dropdown.</p>
+</div>
+<div class="table-wrap"><table class="tableblock frame-all grid-all fit-content spread">
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Operation element</th>
+<th class="tableblock halign-left valign-top">What it does</th>
+<th class="tableblock halign-left valign-top">jXchange services</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;silverlake:inquiry&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Read a single record (balances, customer, loan payoff…)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">79</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;silverlake:search&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Return a page of matching records</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">76</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;silverlake:modification&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Update an existing record</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">70</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;silverlake:creation&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Add a record (customer, account, transaction…)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">60</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;silverlake:validation&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Check a request against business rules without committing</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">19</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;silverlake:generation&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Generate an identifier or report</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>&lt;silverlake:reply&gt;</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reply to a pending wire request</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Total</strong></p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>310</strong></p></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="sect2">
+<h3 id="output-and-attributes"><a class="anchor" href="#output-and-attributes"></a>Output and attributes</h3>
+<div class="paragraph">
+<p>The payload is the unwrapped response mapped to the DataSense output structure (<code>application/java</code>):
+access it as <code>payload.{Service}Response.…</code>. Repeating elements are always arrays and numeric/boolean
+fields are typed. The structure is read-only. If a response cannot be mapped (for example an unknown
+key), the raw response XML is returned as <code>application/xml</code> instead.</p>
+</div>
+<div class="paragraph">
+<p>Every operation also returns <strong>attributes</strong>:</p>
+</div>
+<div class="table-wrap"><table class="tableblock frame-all grid-all fit-content spread">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Expression</th>
+<th class="tableblock halign-left valign-top">Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>attributes.statusCode</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">HTTP status code of the jXchange call (200 on success)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>attributes.headers['content-type']</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">HTTP response headers, keyed by lower-case name</p></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="sect2">
+<h3 id="worked-example-account-balance-inquiry"><a class="anchor" href="#worked-example-account-balance-inquiry"></a>Worked example: Account Balance Inquiry</h3>
+<div class="paragraph">
+<p>This flow returns the balances of a deposit account at <code>GET /accounts/{accountId}/balance</code>:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<a class="image-link" href="images/flow-account-balance.png" title="Open full size"><img src="images/flow-account-balance.png" alt="get-account-balance flow: HTTP Listener Inquiry Transform Message" width="365" height="291" loading="lazy"></a>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="xml"><span class="nt">&lt;flow</span> <span class="na">name=</span><span class="s">"get-account-balance"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;http:listener</span> <span class="na">config-ref=</span><span class="s">"HTTP_Listener_config"</span> <span class="na">path=</span><span class="s">"/accounts/{accountId}/balance"</span> <span class="na">allowedMethods=</span><span class="s">"GET"</span><span class="nt">/&gt;</span>
+    <span class="nt">&lt;silverlake:inquiry</span> <span class="na">config-ref=</span><span class="s">"Silverlake_Config"</span> <span class="na">objectType=</span><span class="s">"AcctBalInq"</span><span class="nt">&gt;</span>
+        <span class="nt">&lt;silverlake:body&gt;</span><span class="cp">&lt;![CDATA[#[%dw 2.0
+output application/xml
+---
+{
+  AcctBalInq: {
+    InAcctId: {
+      AcctId: attributes.uriParams.accountId,   // required
+      AcctType: "D"                             // required
+    }
+  }
+}]]]&gt;</span><span class="nt">&lt;/silverlake:body&gt;</span>
+    <span class="nt">&lt;/silverlake:inquiry&gt;</span>
+
+    <span class="nt">&lt;ee:transform</span> <span class="na">doc:name=</span><span class="s">"Shape response"</span><span class="nt">&gt;</span>
+        <span class="nt">&lt;ee:message&gt;&lt;ee:set-payload&gt;</span><span class="cp">&lt;![CDATA[%dw 2.0
+output application/json
+---
+{
+  accountId:        payload.AcctBalInqResponse.InAcctId.AcctId,
+  availableBalance: payload.AcctBalInqResponse.AvlBal,
+  collectedBalance: payload.AcctBalInqResponse.ColBal,
+  details:          payload.AcctBalInqResponse.AcctBalInqRec
+}]]&gt;</span><span class="nt">&lt;/ee:set-payload&gt;&lt;/ee:message&gt;</span>
+    <span class="nt">&lt;/ee:transform&gt;</span>
+<span class="nt">&lt;/flow&gt;</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The connector POSTs with <code>SOAPAction: http://jackhenry.com/ws/AcctBalInq</code>, injecting the configuration&#8217;s
+jXchange header and the connection&#8217;s authentication, and returns the unwrapped <code>&lt;AcctBalInqResponse&gt;</code> element mapped to
+its DataSense type. The <strong>Output</strong> tab of the Inquiry operation shows that structure:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<a class="image-link" href="images/operation-inquiry-output-metadata.png" title="Open full size"><img src="images/operation-inquiry-output-metadata.png" alt="Inquiry operation with the AcctBalInq request body and the AcctBalInqResponse output structure" width="1852" height="403" loading="lazy"></a>
+</div>
+</div>
+<div class="paragraph">
+<p>so the Transform Message editor suggests the response fields:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<a class="image-link" href="images/transform-autocomplete.png" title="Open full size"><img src="images/transform-autocomplete.png" alt="Transform Message autocomplete on payload.AcctBalInqResponse" width="1855" height="522" loading="lazy"></a>
+</div>
+</div>
+<div class="paragraph">
+<p>A call to <code>GET /accounts/1234567890/balance</code> returns a response like this (sample data):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="json"><span class="p">{</span><span class="w">
+  </span><span class="nl">"accountId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1234567890"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"availableBalance"</span><span class="p">:</span><span class="w"> </span><span class="mf">2450.75</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"collectedBalance"</span><span class="p">:</span><span class="w"> </span><span class="mf">2600.00</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"details"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"YestBal"</span><span class="p">:</span><span class="w"> </span><span class="mf">2600.00</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"HldAmt"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.00</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"FltAmt"</span><span class="p">:</span><span class="w"> </span><span class="mf">149.25</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"ODLmt"</span><span class="p">:</span><span class="w"> </span><span class="mf">500.00</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Which fields are returned depends on the account and the institution&#8217;s Silverlake setup.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="search-operations"><a class="anchor" href="#search-operations"></a>Search operations</h3>
+<div class="paragraph">
+<p>Operations whose key ends in <code>Srch</code> use the <code>SrchMsgRqHdr</code> header variant, which adds paging fields
+(<code>MaxRec</code>, <code>Cursor</code>). Use the <code>&lt;silverlake:search&gt;</code> element and set those in the request body:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="xml"><span class="nt">&lt;silverlake:search</span> <span class="na">config-ref=</span><span class="s">"Silverlake_Config"</span> <span class="na">objectType=</span><span class="s">"AcctHistSrch"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;silverlake:body&gt;</span><span class="cp">&lt;![CDATA[#[%dw 2.0
+output application/xml skipNullOn = "everywhere"
+---
+{
+  AcctHistSrch: {
+    SrchMsgRqHdr: { MaxRec: 50, Cursor: vars.cursor },
+    InAcctId: { AcctId: attributes.uriParams.acctId, AcctType: "D" }
+  }
+}]]]&gt;</span><span class="nt">&lt;/silverlake:body&gt;</span>
+<span class="nt">&lt;/silverlake:search&gt;</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>To read the next page, pass the cursor returned in the response&#8217;s <code>SrchMsgRsHdr</code> back as <code>Cursor</code>.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<a class="image-link" href="images/flow-search.png" title="Open full size"><img src="images/flow-search.png" alt="Account history search flow with the Search operation" width="1557" height="992" loading="lazy"></a>
+</div>
+</div>
+<div class="paragraph">
+<p>The Input tab shows the search request structure, including <code>SrchMsgRqHdr</code>:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<a class="image-link" href="images/search-input-metadata.png" title="Open full size"><img src="images/search-input-metadata.png" alt="DataSense request structure for Account History Search" width="1860" height="636" loading="lazy"></a>
+</div>
+</div>
+<div class="sect3">
+<h4 id="search-match-type-srchtype"><a class="anchor" href="#search-match-type-srchtype"></a>Search match type (<code>SrchType</code>)</h4>
+<div class="paragraph">
+<p>Searchable string elements in <code>*Srch</code> operations accept an optional jXchange <code>SrchType</code>
+<strong>attribute</strong> that tells the service provider how to match the value. It is a closed set:</p>
+</div>
+<div class="table-wrap"><table class="tableblock frame-all grid-all fit-content spread">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"><code>SrchType</code></th>
+<th class="tableblock halign-left valign-top">Match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Exact</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Value matches exactly</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>StartsWith</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Value is a prefix</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>EndsWith</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Value is a suffix</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Contains</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Value appears anywhere</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ContainsAll</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">All supplied tokens appear</p></td>
+</tr>
+</tbody>
+</table></div>
+<div class="paragraph">
+<p>Set it with DataWeave&#8217;s attribute syntax — <code>key @(attrName: attrValue): value</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="xml"><span class="nt">&lt;silverlake:search</span> <span class="na">config-ref=</span><span class="s">"Silverlake_Config"</span> <span class="na">objectType=</span><span class="s">"CustSrch"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;silverlake:body&gt;</span><span class="cp">&lt;![CDATA[#[%dw 2.0
+output application/xml skipNullOn = "everywhere"
+---
+{
+  CustSrch: {
+    SrchMsgRqHdr: { MaxRec: 50 },
+    PersonName: {
+      ComName @(SrchType: "Contains"): "Inc"
+    }
+  }
+}]]]&gt;</span><span class="nt">&lt;/silverlake:body&gt;</span>
+<span class="nt">&lt;/silverlake:search&gt;</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This produces <code>&lt;ComName SrchType="Contains"&gt;Inc&lt;/ComName&gt;</code>.</p>
+</div>
+<div class="paragraph">
+<p>Notes:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The attribute is <strong>not</strong> surfaced in DataSense autocomplete — the connector models these fields as plain strings — but it is sent to jXchange unchanged.</p>
+</li>
+<li>
+<p><code>SrchType</code> is only valid on elements the XSD declares it on. In <code>CustSrch</code>, for example, it applies to <code>ComName</code>/<code>FirstName</code>/<code>MiddleName</code>/<code>LastName</code> (under <code>PersonName</code>) and to <code>PhoneNum</code>, <code>TaxId</code>, <code>SrchAddr</code>, <code>SrchCity</code>, and <code>PostalCode</code> — but <strong>not</strong> to <code>AddrCat</code>, <code>State</code>, <code>CustType</code>, <code>IntnetFinInstId</code>, or <code>AccountId</code>. Applying it to an element that doesn&#8217;t accept it is rejected by the service.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="error-handling"><a class="anchor" href="#error-handling"></a>Error handling</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The connector raises typed errors in the <code>SILVERLAKE</code> namespace, catchable in <code>on-error-continue</code> /
+<code>on-error-propagate</code> handlers.</p>
+</div>
+<div class="table-wrap"><table class="tableblock frame-all grid-all fit-content spread">
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Error type</th>
+<th class="tableblock halign-left valign-top">Extends</th>
+<th class="tableblock halign-left valign-top">Fires when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SILVERLAKE:SOAP_FAULT</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">(root)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Catch-all umbrella for SOAP faults; parent of the business types below</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SILVERLAKE:AUTHENTICATION</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SOAP_FAULT</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Credentials or token rejected (<code>wsse:*</code> faults, OAuth token failures, HTTP 401)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SILVERLAKE:AUTHORIZATION</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SOAP_FAULT</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">User not entitled (HTTP 403, or via your mappings)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SILVERLAKE:VALIDATION</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SOAP_FAULT</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Request failed field/business validation, or the request body is not well-formed XML (nothing is sent)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SILVERLAKE:NOT_FOUND</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SOAP_FAULT</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Entity not found (fault description such as "Account not found", or via your mappings)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SILVERLAKE:BUSINESS_RULE</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SOAP_FAULT</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Permanent business rejection</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SILVERLAKE:RETRYABLE</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>MULE:CONNECTIVITY</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Transient backend condition (HTTP 429/503, or via your mappings); reconnection applies</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>SILVERLAKE:CONNECTIVITY</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>MULE:CONNECTIVITY</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Network failure, timeout, other unexpected HTTP status, or jXchange cannot reach its backend</p></td>
+</tr>
+</tbody>
+</table></div>
+<div class="paragraph">
+<p>Because the business types extend <code>SILVERLAKE:SOAP_FAULT</code>, a single handler for <code>SILVERLAKE:SOAP_FAULT</code>
+catches all of them; handle the narrower types first if you need to react differently. There is no
+connector catch-all type: an unexpected internal error surfaces as <code>MULE:UNKNOWN</code>.</p>
+</div>
+<div class="paragraph">
+<p><code>SILVERLAKE:RETRYABLE</code> and <code>SILVERLAKE:CONNECTIVITY</code> extend <code>MULE:CONNECTIVITY</code> instead (a Mule error type
+has one parent), so the reconnection strategy applies to them; catch them by their own names or as
+<code>MULE:CONNECTIVITY</code>.</p>
+</div>
+<div class="sect2">
+<h3 id="how-a-fault-is-classified"><a class="anchor" href="#how-a-fault-is-classified"></a>How a fault is classified</h3>
+<div class="paragraph">
+<p>Rules are evaluated in this order; the first match wins:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>A WS-Security fault is <code>AUTHENTICATION</code>.</p>
+</li>
+<li>
+<p>For each <code>FaultMsgRec</code> record in the fault, in order:</p>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>the first <strong>Error Code Mappings</strong> entry whose key matches <code>ErrCode</code> (and whose <code>|descRegex</code>, if any, matches <code>ErrDesc</code>);</p>
+</li>
+<li>
+<p>with <strong>Use Built-In Defaults</strong>: an <code>ErrDesc</code> saying the entity does not exist ("not found", "does not exist", "No records match") is <code>NOT_FOUND</code>; an <code>ErrDesc</code> saying jXchange could not reach its backend is <code>CONNECTIVITY</code>; a record with <code>ErrElem</code>, or <code>ErrCat</code> <code>Validation</code> or <code>Edit</code>, is <code>VALIDATION</code>.</p>
+</li>
+</ol>
+</div>
+</li>
+<li>
+<p>With <strong>Use Built-In Defaults</strong>: faultcode <code>Client</code> is <code>VALIDATION</code>; faultcode <code>Server</code> with no records is <code>BUSINESS_RULE</code>.</p>
+</li>
+<li>
+<p>Anything else is <code>SOAP_FAULT</code>.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>An HTTP response that is neither 200 nor a SOAP fault (500) is classified by status: with <strong>Use
+Built-In Defaults</strong>, 401 is <code>AUTHENTICATION</code>, 403 <code>AUTHORIZATION</code>, 429 and 503 <code>RETRYABLE</code>; any other
+status is <code>CONNECTIVITY</code>. Set <strong>Use Built-In Defaults</strong> to <code>false</code> for strict mode, where only
+WS-Security faults and your mappings produce narrower types.</p>
+</div>
+<div class="paragraph">
+<p>In <strong>Error Code Mappings</strong>, the key is a jXchange <code>ErrCode</code> or a glob (<code>*</code> matches any characters). The
+value is an error type name, optionally followed by <code>|</code> and a regular expression the <code>ErrDesc</code> must
+match. Entries with an unknown type name are ignored, and entries with an invalid regular expression are
+ignored with a WARN log, so a typo never breaks the configuration. Error codes are institution- and
+release-specific, so a mapping always wins over the built-in defaults. <code>Warning</code> records inside a
+successful response (for example an empty search result) are not errors.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="handling-errors-in-a-flow"><a class="anchor" href="#handling-errors-in-a-flow"></a>Handling errors in a flow</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="xml"><span class="nt">&lt;error-handler&gt;</span>
+    <span class="nt">&lt;on-error-continue</span> <span class="na">type=</span><span class="s">"SILVERLAKE:NOT_FOUND"</span><span class="nt">&gt;</span>
+        <span class="c">&lt;!-- return 404 --&gt;</span>
+    <span class="nt">&lt;/on-error-continue&gt;</span>
+    <span class="nt">&lt;on-error-continue</span> <span class="na">type=</span><span class="s">"SILVERLAKE:VALIDATION"</span><span class="nt">&gt;</span>
+        <span class="c">&lt;!-- return 400 with details from error.cause.faultRecords --&gt;</span>
+    <span class="nt">&lt;/on-error-continue&gt;</span>
+    <span class="nt">&lt;on-error-propagate</span> <span class="na">type=</span><span class="s">"SILVERLAKE:RETRYABLE"</span><span class="nt">&gt;</span>
+        <span class="c">&lt;!-- return 503 and let the caller or platform retry --&gt;</span>
+    <span class="nt">&lt;/on-error-propagate&gt;</span>
+    <span class="nt">&lt;on-error-continue</span> <span class="na">type=</span><span class="s">"SILVERLAKE:SOAP_FAULT"</span><span class="nt">&gt;</span>
+        <span class="c">&lt;!-- any other SOAP fault: return 502 --&gt;</span>
+    <span class="nt">&lt;/on-error-continue&gt;</span>
+<span class="nt">&lt;/error-handler&gt;</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>In Studio, each handler sets an <code>httpStatus</code> variable and shapes the error response with a Transform
+Message:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<a class="image-link" href="images/flow-error-handling.png" title="Open full size"><img src="images/flow-error-handling.png" alt="Flow error handler for SILVERLAKE:NOT_FOUND VALIDATION RETRYABLE and SOAP_FAULT" width="365" height="1063" loading="lazy"></a>
+</div>
+</div>
+<div class="paragraph">
+<p>Each operation&#8217;s <strong>Error Mapping</strong> tab lists the <code>SILVERLAKE</code> error types, so you can map them to your
+own application error types:</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<a class="image-link" href="images/operation-error-mapping.png" title="Open full size"><img src="images/operation-error-mapping.png" alt="Operation Error Mapping tab listing the SILVERLAKE error types" width="1857" height="578" loading="lazy"></a>
+</div>
+</div>
+<div class="paragraph">
+<p>In a handler you can read:</p>
+</div>
+<div class="table-wrap"><table class="tableblock frame-all grid-all fit-content spread">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Expression</th>
+<th class="tableblock halign-left valign-top">Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>error.errorType.identifier</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">e.g. <code>NOT_FOUND</code>, <code>VALIDATION</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>error.description</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The raw fault detail XML (or the faultstring when there is no detail)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>error.cause.faultCode</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SOAP <code>&lt;faultcode&gt;</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>error.cause.faultDetailXml</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Raw <code>&lt;FaultRec&gt;</code> XML (empty when the fault has no detail)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>error.cause.faultRecords</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Parsed <code>FaultMsgRec</code> entries: <code>ErrCode</code>, <code>ErrCat</code>, <code>ErrDesc</code>, <code>ErrElem</code>, <code>ErrElemVal</code>, <code>ErrLoc</code></p></td>
+</tr>
+</tbody>
+</table></div>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Warning</div>
+</td>
+<td class="content">
+<div class="paragraph">
+<p><code>ErrElemVal</code> echoes the submitted value and may contain personal data. Do not log it or return it to
+callers without masking.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="troubleshooting-and-debug-logging"><a class="anchor" href="#troubleshooting-and-debug-logging"></a>Troubleshooting and debug logging</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Set the connector&#8217;s log category to <code>DEBUG</code> to log every request body, the outgoing SOAP envelope
+(credentials redacted), the raw and unwrapped responses, and the OAuth2 token flow (tokens redacted).
+Add this logger to the <code>&lt;Loggers&gt;</code> element of the application&#8217;s <code>src/main/resources/log4j2.xml</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight"><code data-lang="xml"><span class="nt">&lt;AsyncLogger</span> <span class="na">name=</span><span class="s">"com.apipeople.mule.extension.silverlake"</span> <span class="na">level=</span><span class="s">"DEBUG"</span><span class="nt">/&gt;</span></code></pre>
+</div>
+</div>
+<div class="imageblock">
+<div class="content">
+<a class="image-link" href="images/log4j2-debug.png" title="Open full size"><img src="images/log4j2-debug.png" alt="Silverlake Connector DEBUG logger in log4j2.xml" width="981" height="692" loading="lazy"></a>
+</div>
+</div>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<div class="title">Warning</div>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>DEBUG output contains request and response business data (account and customer details). Enable it
+only for troubleshooting and never leave it on in production.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>At <code>DEBUG</code> the connector also logs one line per request and response (endpoint, SOAPAction, size,
+HTTP status). At <code>INFO</code> it logs nothing per request. It logs a <code>WARN</code> when a response cannot be mapped
+to the operation&#8217;s output type; the operation then returns the raw response XML (<code>application/xml</code>)
+instead of the typed structure.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="known-limitations"><a class="anchor" href="#known-limitations"></a>Known limitations</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Recommended runtime: Mule 4.11.7 or later.</strong> On Mule 4.11.0 the first HTTPS request after the runtime starts can fail with <code>SILVERLAKE:CONNECTIVITY</code> "Remotely closed"; the TLS handshake is dropped inside the runtime&#8217;s HTTP client. 4.11.7 does not show the problem.</p>
+</li>
+<li>
+<p><strong>Operations are blocking I/O.</strong> Each call uses a synchronous HTTP request.</p>
+</li>
+<li>
+<p><strong>Error Code Mappings use a map</strong>, so keys must be unique — you can attach only one <code>|descRegex</code> variant per exact <code>ErrCode</code>. Use distinct glob keys (e.g. <code>5001</code> plus a <code>50*</code> catch-all) if you need multiple description-based branches for related codes.</p>
+</li>
+<li>
+<p><strong>Operation palette labels</strong> show the category names (Inquiry, Search, …); the specific jXchange service is chosen via the Object Type dropdown.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next page"><a class="prev" href="index.html"><small>Previous</small>&larr; Overview</a><a class="next" href="reference.html"><small>Next</small>Reference &rarr;</a></nav>
+</article>
+
+    <footer class="footer">
+      <span>&copy; 2026 API People</span>
+      <a href="https://apipeople.com/">apipeople.com</a>
+      <a href="mailto:support@apipeople.com">support@apipeople.com</a>
+    </footer>
+  </main>
+</div>
+<button class="backtop" type="button" aria-label="Back to top">&uarr;</button>
+<script src="assets/site.js"></script>
+</body>
+</html>

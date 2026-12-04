@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Release Notes | Silverlake Connector for Mule 4</title>
+<meta name="description" content="Silverlake Connector for Mule 4 release notes: new features, compatibility and known issues for each version.">
+<script>try{var t=localStorage.getItem('sl-docs-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/highlight.css">
+</head>
+<body class="page-release-notes">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidenav">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <a class="brand" href="index.html"><img class="brand-mark" src="assets/icon.svg" alt="" width="32" height="32">Silverlake Connector<small>for Mule 4</small></a>
+  <nav class="topnav" aria-label="Documentation">
+    <a href="index.html">Overview</a>
+    <a href="user-guide.html">User Guide</a>
+    <a href="reference.html">Reference</a>
+    <a href="release-notes.html" aria-current="page">Release Notes</a>
+  </nav>
+  <div class="topbar-actions">
+    <button class="icon-btn theme-btn" type="button" aria-label="Switch between light and dark theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidenav" id="sidenav" aria-label="Documentation pages">
+    <h2>Documentation</h2>
+    <ul>
+      <li><a href="index.html">Overview</a></li>
+      <li><a href="user-guide.html">User Guide</a></li>
+      <li><a href="reference.html">Reference</a></li>
+      <li><a href="release-notes.html" aria-current="page">Release Notes</a></li>
+    </ul>
+    <h2>Resources</h2>
+    <ul>
+      <li><a class="ext" href="https://www.mulesoft.com/legal/versioning-back-support-policy#anypoint-connectors">Connector support policy</a></li>
+      <li><a class="ext" href="https://forums.mulesoft.com/spaces/14/anypoint-connectors.html">MuleSoft Forum</a></li>
+      <li><a href="mailto:support@apipeople.com">Contact support</a></li>
+    </ul>
+    <p class="version">Connector version 1.0.0</p>
+  </nav>
+<aside class="pagetoc" aria-label="On this page">
+  <details open><summary>On this page</summary>
+  <ul><li><a href="#_1_0_0">1.0.0</a><ul><li><a href="#_whats_new">What&#8217;s New</a></li><li><a href="#_compatibility">Compatibility</a></li><li><a href="#_enhancements">Enhancements</a></li><li><a href="#_bug_fixes">Bug Fixes</a></li><li><a href="#_known_issues">Known Issues</a></li><li><a href="#_see_also">See Also</a></li></ul></li></ul>
+  </details>
+</aside>
+
+  <main id="content">
+<article class="doc">
+  <div class="breadcrumb"><a href="index.html">Silverlake Connector</a> / Release Notes</div>
+  <h1 class="doc-title">Silverlake Connector Release Notes</h1>
+  <div class="doc-meta"><span class="chip">Connector version <strong>1.0.0</strong></span><span class="chip">Mule <strong>4.11.0+</strong></span></div>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>The Silverlake Connector connects Mule 4 applications to Jack Henry Silverlake core banking through
+Jack Henry&#8217;s jXchange SOAP services. It exposes 310 jXchange services as DataSense-typed Mule
+operations: you choose a service from the operation&#8217;s <strong>Object Type</strong> dropdown and write the request
+body in DataWeave, and the connector adds the SOAP envelope, the authentication and the jXchange
+message header, sends the request, and returns the typed response.</p>
+</div>
+<div class="paragraph">
+<p>Support Category:
+CERTIFIED</p>
+</div>
+<div class="paragraph">
+<p>Guide:
+<a href="user-guide.html">Silverlake Connector User Guide</a></p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_1_0_0"><a class="anchor" href="#_1_0_0"></a>1.0.0</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><strong>[Release date - to be added at publication]</strong></p>
+</div>
+<div class="sect2">
+<h3 id="_whats_new"><a class="anchor" href="#_whats_new"></a>What&#8217;s New</h3>
+<div class="paragraph">
+<p>This is a new connector. Version 1.0.0 is the first release of the Silverlake Connector for Mule 4,
+with these capabilities:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>310 jXchange services in 7 operations</strong>, grouped by function: Inquiry (79), Search (76),
+Modification (70), Creation (60), Validation (19), Generation (3) and Reply (3).</p>
+</li>
+<li>
+<p><strong>DataSense request and response metadata</strong> for every service, taken from the Jack Henry TPG
+R2026.0.01 XSD schemas, so the DataWeave editor suggests the real jXchange fields.</p>
+</li>
+<li>
+<p><strong>Two authentication types:</strong> WS-Security <code>UsernameToken</code>, or OAuth2 client credentials with a signed
+JWT (<code>private_key_jwt</code>). The OAuth2 token is cached per configuration, refreshed before it expires, and
+replaced when jXchange rejects it.</p>
+</li>
+<li>
+<p><strong>jXchange message header on the configuration.</strong> <code>AuditUsrId</code>, <code>AuditWsId</code>, <code>JxVer</code>, <code>ConsumerName</code>,
+<code>InstRtId</code> and the other header fields are set once, on the configuration&#8217;s <strong>jXchange Config</strong> tab in
+Anypoint Studio, and added to every request. All of them are optional. Search services get the paging
+header (<code>MaxRec</code>, <code>Cursor</code>).</p>
+</li>
+<li>
+<p><strong>HTTPS only</strong>, with a required TLS context (JVM default trust store, custom trust store or mutual TLS)
+and an optional HTTP proxy.</p>
+</li>
+<li>
+<p><strong>Timeouts:</strong> a connection timeout on the connection, and a response timeout on the configuration that
+every operation can override.</p>
+</li>
+<li>
+<p><strong>Character encoding:</strong> request bodies are decoded in their own encoding (byte-order mark, XML
+declaration, then the configured Encoding); jXchange always receives UTF-8.</p>
+</li>
+<li>
+<p><strong>Typed errors</strong> in the <code>SILVERLAKE</code> namespace: <code>SOAP_FAULT</code>, <code>AUTHENTICATION</code>, <code>AUTHORIZATION</code>,
+<code>VALIDATION</code>, <code>NOT_FOUND</code>, <code>BUSINESS_RULE</code>, <code>RETRYABLE</code> and <code>CONNECTIVITY</code>. Built-in default
+classification, plus configurable mapping of jXchange error codes to error types. Fault details are
+available as <code>error.cause.faultCode</code> and <code>error.cause.faultRecords</code>.</p>
+</li>
+<li>
+<p><strong>Reconnection:</strong> network failures support the standard <code>&lt;reconnection&gt;</code> strategies. Response
+timeouts, HTTP status errors and SOAP faults are not retried.</p>
+</li>
+<li>
+<p><strong>Response attributes:</strong> the HTTP status code and headers of every jXchange call.</p>
+</li>
+<li>
+<p><strong>Test Connection</strong> for both authentication types.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>For configuration and usage details, see the <a href="user-guide.html">Silverlake Connector User Guide</a>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_compatibility"><a class="anchor" href="#_compatibility"></a>Compatibility</h3>
+<div class="table-wrap"><table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Software</th>
+<th class="tableblock halign-left valign-top">Version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Mule runtime engine</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4.11.0 and later (4.11.7 or later recommended)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Java</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">17, 21</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Jack Henry jXchange (TPG schema)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">R2026.0.01</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Jack Henry Silverlake</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Accessed through the jXchange SOAP service gateway, over HTTPS</p></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="sect2">
+<h3 id="_enhancements"><a class="anchor" href="#_enhancements"></a>Enhancements</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>None. This is the initial release.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_bug_fixes"><a class="anchor" href="#_bug_fixes"></a>Bug Fixes</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>None. This is the initial release.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_known_issues"><a class="anchor" href="#_known_issues"></a>Known Issues</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Mule 4.11.0 to 4.11.6: the first HTTPS request can fail.</strong> The first request after the runtime
+starts can fail with <code>SILVERLAKE:CONNECTIVITY</code> "Remotely closed", because the TLS handshake is dropped
+inside the runtime&#8217;s HTTP client. Workaround: use Mule 4.11.7 or later, which does not have the
+problem.</p>
+</li>
+<li>
+<p><strong>Operations use blocking I/O.</strong> Each operation call is a synchronous HTTP request.</p>
+</li>
+<li>
+<p><strong>Error Code Mappings keys must be unique.</strong> Each jXchange error code can have only one
+description-based mapping. Workaround: use distinct glob keys (for example <code>5001</code> plus a <code>50*</code>
+catch-all) for several description-based rules on related codes.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_see_also"><a class="anchor" href="#_see_also"></a>See Also</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="user-guide.html">Silverlake Connector User Guide</a></p>
+</li>
+<li>
+<p><a href="reference.html">Silverlake Connector Reference</a></p>
+</li>
+<li>
+<p><a href="https://www.mulesoft.com/legal/versioning-back-support-policy#anypoint-connectors">MuleSoft&#8217;s Connector Support Policy</a></p>
+</li>
+<li>
+<p><a href="https://forums.mulesoft.com/spaces/14/anypoint-connectors.html">MuleSoft Forum</a></p>
+</li>
+<li>
+<p>Support: contact API People at <a href="mailto:support@apipeople.com">support@apipeople.com</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next page"><a class="prev" href="reference.html"><small>Previous</small>&larr; Reference</a></nav>
+</article>
+
+    <footer class="footer">
+      <span>&copy; 2026 API People</span>
+      <a href="https://apipeople.com/">apipeople.com</a>
+      <a href="mailto:support@apipeople.com">support@apipeople.com</a>
+    </footer>
+  </main>
+</div>
+<button class="backtop" type="button" aria-label="Back to top">&uarr;</button>
+<script src="assets/site.js"></script>
+</body>
+</html>

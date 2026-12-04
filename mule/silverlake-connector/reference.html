@@ -1,0 +1,3057 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reference | Silverlake Connector for Mule 4</title>
+<meta name="description" content="Silverlake Connector for Mule 4 reference: configurations, connection types, operations, parameters, outputs, error types and supporting types.">
+<script>try{var t=localStorage.getItem('sl-docs-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/highlight.css">
+</head>
+<body class="page-reference">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn menu-btn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidenav">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <a class="brand" href="index.html"><img class="brand-mark" src="assets/icon.svg" alt="" width="32" height="32">Silverlake Connector<small>for Mule 4</small></a>
+  <nav class="topnav" aria-label="Documentation">
+    <a href="index.html">Overview</a>
+    <a href="user-guide.html">User Guide</a>
+    <a href="reference.html" aria-current="page">Reference</a>
+    <a href="release-notes.html">Release Notes</a>
+  </nav>
+  <div class="topbar-actions">
+    <button class="icon-btn theme-btn" type="button" aria-label="Switch between light and dark theme">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidenav" id="sidenav" aria-label="Documentation pages">
+    <h2>Documentation</h2>
+    <ul>
+      <li><a href="index.html">Overview</a></li>
+      <li><a href="user-guide.html">User Guide</a></li>
+      <li><a href="reference.html" aria-current="page">Reference</a></li>
+      <li><a href="release-notes.html">Release Notes</a></li>
+    </ul>
+    <h2>Resources</h2>
+    <ul>
+      <li><a class="ext" href="https://www.mulesoft.com/legal/versioning-back-support-policy#anypoint-connectors">Connector support policy</a></li>
+      <li><a class="ext" href="https://forums.mulesoft.com/spaces/14/anypoint-connectors.html">MuleSoft Forum</a></li>
+      <li><a href="mailto:support@apipeople.com">Contact support</a></li>
+    </ul>
+    <p class="version">Connector version 1.0.0</p>
+  </nav>
+<aside class="pagetoc" aria-label="On this page">
+  <details open><summary>On this page</summary>
+  <ul><li><a href="#_configurations">Configurations</a><ul><li><a href="#Config">Config</a></li></ul></li><li><a href="#_operations">Operations</a></li><li><a href="#Creation">Creation</a></li><li><a href="#Generation">Generation</a></li><li><a href="#Inquiry">Inquiry</a></li><li><a href="#Modification">Modification</a></li><li><a href="#Reply">Reply</a></li><li><a href="#Search">Search</a></li><li><a href="#Validation">Validation</a></li><li><a href="#_types">Types</a><ul><li><a href="#Tls">Tls</a></li><li><a href="#TrustStore">Trust Store</a></li><li><a href="#KeyStore">Key Store</a></li><li><a href="#StandardRevocationCheck">Standard Revocation Check</a></li><li><a href="#CustomOcspResponder">Custom Ocsp Responder</a></li><li><a href="#CrlFile">Crl File</a></li><li><a href="#Reconnection">Reconnection</a></li><li><a href="#Reconnect">Reconnect</a></li><li><a href="#ReconnectForever">Reconnect Forever</a></li><li><a href="#ExpirationPolicy">Expiration Policy</a></li><li><a href="#SilverlakeResponseAttributes">Silverlake Response Attributes</a></li><li><a href="#ErrorMapping">Error Mapping</a></li><li><a href="#UsernameAndPassword">Username And Password</a></li><li><a href="#Oauth2WithSignedJwt">Oauth 2 With Signed Jwt</a></li><li><a href="#Basic">Basic</a></li><li><a href="#Header">Header</a></li></ul></li></ul>
+  </details>
+</aside>
+
+  <main id="content">
+<article class="doc">
+  <div class="breadcrumb"><a href="index.html">Silverlake Connector</a> / Reference</div>
+  <h1 class="doc-title">Silverlake Connector Reference</h1>
+  <div class="doc-meta"><span class="chip">Connector version <strong>1.0.0</strong></span><span class="chip">Mule <strong>4.11.0+</strong></span></div>
+<div class="sect1">
+<h2 id="_configurations"><a class="anchor" href="#_configurations"></a>Configurations</h2>
+<div class="sectionbody">
+<hr>
+<div class="sect2">
+<h3 id="Config"><a class="anchor" href="#Config"></a>Config</h3>
+<div class="paragraph">
+<p>Default configuration</p>
+</div>
+<div class="sect3">
+<h4 id="_parameters"><a class="anchor" href="#_parameters"></a>Parameters</h4>
+<div class="table-wrap"><table class="tableblock frame-all grid-all fit-content spread">
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+<th class="tableblock halign-left valign-top">Default Value</th>
+<th class="tableblock halign-left valign-top">Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Name</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">String</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name for this configuration. Connectors reference the configuration with this name.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>x</strong>&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Connection</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><a href="#Config_Connection">Connection</a></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The connection types that can be provided to this configuration.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>x</strong>&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Response Timeout</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Number</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">How long operations wait for the jXchange response. Operations can override it.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">60</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Response Timeout Unit</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Enumeration, one of:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>NANOSECONDS</p>
+</li>
+<li>
+<p>MICROSECONDS</p>
+</li>
+<li>
+<p>MILLISECONDS</p>
+</li>
+<li>
+<p>SECONDS</p>
+</li>
+<li>
+<p>MINUTES</p>
+</li>
+<li>
+<p>HOURS</p>
+</li>
+<li>
+<p>DAYS</p>
+</li>
+</ul>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Time unit for Response Timeout.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SECONDS</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Encoding</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Encoding of request bodies that do not declare one. Defaults to the application&#8217;s default encoding. Operations can override it. jXchange always receives UTF-8.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Name</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The identifier of this element used to reference it in other components</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>x</strong>&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Expiration Policy</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><a href="#ExpirationPolicy">Expiration Policy</a></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Configures the minimum amount of time that a dynamic configuration instance can remain idle before the runtime considers it eligible for expiration. This does not mean that the platform will expire the instance at the exact moment that it becomes eligible. The runtime will actually purge the instances when it sees it fit.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Audit User ID</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">AuditUsrId: identifies the user executing the request (optional)</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Audit Workstation ID</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">AuditWsId: identifies the workstation or service making the call (optional)</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JX Version</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JxVer: jXchange version string (optional)</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Authenticated User ID</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">AuthenUsrId: authenticated end-user ID (optional)</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Consumer Name</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ConsumerName: name of the consuming application (optional)</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Consumer Product</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ConsumerProd: product identifier of the consuming application (optional)</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Institution Routing ID</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">InstRtId: institution routing identifier (optional)</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Institution Environment</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">InstEnv: institution environment code (optional)</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Valid Consumer Name</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ValidConsmName: validated consumer name (optional)</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Valid Consumer Product</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ValidConsmProd: validated consumer product (optional)</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Error Code Mappings</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Object</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Map a jXchange ErrCode (or glob like '9*') to a SILVERLAKE error type. Value is the error type name, optionally with '|descRegex' to also require a matching ErrDesc, e.g. 'BUSINESS_RULE|(?i)closed'. First match wins.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use Built-In Defaults</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Boolean</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Auto-classify common faults without explicit mappings: a fault carrying a field name (ErrElem) becomes VALIDATION, a 'Client' fault becomes VALIDATION, and a 'Server' fault with no detail records becomes BUSINESS_RULE. WS-Security failures always map to AUTHENTICATION regardless of this setting.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">true</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="sect3">
+<h4 id="_connection_types"><a class="anchor" href="#_connection_types"></a>Connection Types</h4>
+<div class="sect4">
+<h5 id="Config_Connection"><a class="anchor" href="#Config_Connection"></a>Connection</h5>
+<div class="sect5">
+<h6 id="_parameters_2"><a class="anchor" href="#_parameters_2"></a>Parameters</h6>
+<div class="table-wrap"><table class="tableblock frame-all grid-all fit-content spread">
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+<th class="tableblock halign-left valign-top">Default Value</th>
+<th class="tableblock halign-left valign-top">Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Base URL</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">jXchange SOAP endpoint URL</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>x</strong>&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Authentication Type</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>One of:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#UsernameAndPassword">Username And Password</a></p>
+</li>
+<li>
+<p><a href="#Oauth2WithSignedJwt">Oauth 2 With Signed Jwt</a></p>
+</li>
+</ul>
+</div></div></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>x</strong>&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Connection Timeout</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Number</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Maximum time to establish a connection to the jXchange endpoint; also the idle time after which an unused socket is closed, and the response timeout of the OAuth2 gateway and token calls.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">30</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Connection Timeout Unit</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Enumeration, one of:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>NANOSECONDS</p>
+</li>
+<li>
+<p>MICROSECONDS</p>
+</li>
+<li>
+<p>MILLISECONDS</p>
+</li>
+<li>
+<p>SECONDS</p>
+</li>
+<li>
+<p>MINUTES</p>
+</li>
+<li>
+<p>HOURS</p>
+</li>
+<li>
+<p>DAYS</p>
+</li>
+</ul>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Time unit for Connection Timeout.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SECONDS</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">TLS Configuration</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><a href="#Tls">Tls</a></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Trust store, key store (mutual TLS) and protocols for the HTTPS connection to jXchange. Required; an empty TLS context uses the JVM default trust store.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>x</strong>&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Proxy Host</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Host name or IP address of the HTTP proxy. Leave empty to connect directly.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Proxy Port</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Number</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Port of the HTTP proxy.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">8080</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Proxy Username</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Username for proxy authentication, if the proxy requires it.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Proxy Password</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Password for proxy authentication.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Non-Proxy Hosts</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Comma-separated hosts that bypass the proxy.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reconnection</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><a href="#Reconnection">Reconnection</a></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">When the application is deployed, a connectivity test is performed on all connectors. If set to true, deployment will fail if the test doesn&#8217;t pass after exhausting the associated reconnection strategy</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_associated_operations"><a class="anchor" href="#_associated_operations"></a>Associated Operations</h4>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#Creation">Creation</a> &#160;</p>
+</li>
+<li>
+<p><a href="#Generation">Generation</a> &#160;</p>
+</li>
+<li>
+<p><a href="#Inquiry">Inquiry</a> &#160;</p>
+</li>
+<li>
+<p><a href="#Modification">Modification</a> &#160;</p>
+</li>
+<li>
+<p><a href="#Reply">Reply</a> &#160;</p>
+</li>
+<li>
+<p><a href="#Search">Search</a> &#160;</p>
+</li>
+<li>
+<p><a href="#Validation">Validation</a> &#160;</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_operations"><a class="anchor" href="#_operations"></a>Operations</h2>
+<div class="sectionbody">
+
+</div>
+</div>
+<div class="sect1">
+<h2 id="Creation"><a class="anchor" href="#Creation"></a>Creation</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>&lt;silverlake:creation&gt;</code></p>
+</div>
+<div class="paragraph">
+<p>Creates a new Silverlake record through a jXchange add service - for example a customer (CustAdd), an account (AcctAdd) or a transaction (TrnAdd). Choose the jXchange service in Object Type; DataSense then shows the request schema for Request Body and the response schema for the output. The connector adds the jXchange message header set on the configuration and the authentication set on the connection, sends the request, and returns the response body.</p>
+</div>
+<div class="sect2">
+<h3 id="_parameters_3"><a class="anchor" href="#_parameters_3"></a>Parameters</h3>
+<div class="table-wrap"><table class="tableblock frame-all grid-all fit-content spread">
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+<th class="tableblock halign-left valign-top">Default Value</th>
+<th class="tableblock halign-left valign-top">Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Configuration</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">String</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name of the configuration to use.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>x</strong>&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Object Type</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the jXchange service to call, for example CustAdd.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>x</strong>&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Request Body</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Any</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the request document for the chosen service, without the SOAP envelope or message header - usually produced with DataWeave (output application/xml).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">#[payload]</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Response Timeout</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Number</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">how long to wait for jXchange to respond. Defaults to the configuration&#8217;s Response Timeout.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Response Timeout Unit</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Enumeration, one of:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>NANOSECONDS</p>
+</li>
+<li>
+<p>MICROSECONDS</p>
+</li>
+<li>
+<p>MILLISECONDS</p>
+</li>
+<li>
+<p>SECONDS</p>
+</li>
+<li>
+<p>MINUTES</p>
+</li>
+<li>
+<p>HOURS</p>
+</li>
+<li>
+<p>DAYS</p>
+</li>
+</ul>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the time unit of responseTimeout. Defaults to the configuration&#8217;s Response Timeout Unit.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Encoding</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the encoding of the request body when it does not declare one (byte-order mark or XML declaration). Defaults to the configuration&#8217;s Encoding, then the application&#8217;s default encoding. jXchange always receives UTF-8.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Config Ref</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>ConfigurationProvider</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name of the configuration to be used to execute this component</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>x</strong>&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Target Variable</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name of a variable on which the operation&#8217;s output will be placed</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Target Value</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An expression that will be evaluated against the operation&#8217;s output and the outcome of that expression will be stored in the target variable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">#[payload]</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Error Mappings</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Array of <a href="#ErrorMapping">Error Mapping</a></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Set of error mappings</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reconnection Strategy</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="ulist">
+<ul>
+<li>
+<p><a href="#Reconnect">Reconnect</a></p>
+</li>
+<li>
+<p><a href="#ReconnectForever">Reconnect Forever</a></p>
+</li>
+</ul>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A retry strategy in case of connectivity errors</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="sect2">
+<h3 id="_output"><a class="anchor" href="#_output"></a>Output</h3>
+<div class="table-wrap"><table class="tableblock frame-all grid-all fit-content spread">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Type</strong></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Any</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Attributes Type</strong></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><a href="#SilverlakeResponseAttributes">Silverlake Response Attributes</a></p>
+</div></div></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="sect2">
+<h3 id="_for_configurations"><a class="anchor" href="#_for_configurations"></a>For Configurations</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#Config">Config</a> &#160;</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_throws"><a class="anchor" href="#_throws"></a>Throws</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>SILVERLAKE:AUTHENTICATION &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:AUTHORIZATION &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:BUSINESS_RULE &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:CONNECTIVITY &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:NOT_FOUND &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:RETRY_EXHAUSTED &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:RETRYABLE &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:SOAP_FAULT &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:VALIDATION &#160;</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="Generation"><a class="anchor" href="#Generation"></a>Generation</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>&lt;silverlake:generation&gt;</code></p>
+</div>
+<div class="paragraph">
+<p>Asks Silverlake to generate a value or report through a jXchange generation service - for example the next available account number (AcctIdGen) or a loan universal identifier (LnUnvIdGen). Choose the jXchange service in Object Type; DataSense then shows the request schema for Request Body and the response schema for the output. The connector adds the jXchange message header set on the configuration and the authentication set on the connection, sends the request, and returns the response body.</p>
+</div>
+<div class="sect2">
+<h3 id="_parameters_4"><a class="anchor" href="#_parameters_4"></a>Parameters</h3>
+<div class="table-wrap"><table class="tableblock frame-all grid-all fit-content spread">
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+<th class="tableblock halign-left valign-top">Default Value</th>
+<th class="tableblock halign-left valign-top">Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Configuration</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">String</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name of the configuration to use.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>x</strong>&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Object Type</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the jXchange service to call, for example AcctIdGen.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>x</strong>&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Request Body</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Any</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the request document for the chosen service, without the SOAP envelope or message header - usually produced with DataWeave (output application/xml).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">#[payload]</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Response Timeout</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Number</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">how long to wait for jXchange to respond. Defaults to the configuration&#8217;s Response Timeout.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Response Timeout Unit</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Enumeration, one of:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>NANOSECONDS</p>
+</li>
+<li>
+<p>MICROSECONDS</p>
+</li>
+<li>
+<p>MILLISECONDS</p>
+</li>
+<li>
+<p>SECONDS</p>
+</li>
+<li>
+<p>MINUTES</p>
+</li>
+<li>
+<p>HOURS</p>
+</li>
+<li>
+<p>DAYS</p>
+</li>
+</ul>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the time unit of responseTimeout. Defaults to the configuration&#8217;s Response Timeout Unit.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Encoding</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the encoding of the request body when it does not declare one (byte-order mark or XML declaration). Defaults to the configuration&#8217;s Encoding, then the application&#8217;s default encoding. jXchange always receives UTF-8.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Config Ref</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>ConfigurationProvider</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name of the configuration to be used to execute this component</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>x</strong>&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Target Variable</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name of a variable on which the operation&#8217;s output will be placed</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Target Value</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An expression that will be evaluated against the operation&#8217;s output and the outcome of that expression will be stored in the target variable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">#[payload]</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Error Mappings</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Array of <a href="#ErrorMapping">Error Mapping</a></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Set of error mappings</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reconnection Strategy</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="ulist">
+<ul>
+<li>
+<p><a href="#Reconnect">Reconnect</a></p>
+</li>
+<li>
+<p><a href="#ReconnectForever">Reconnect Forever</a></p>
+</li>
+</ul>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A retry strategy in case of connectivity errors</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="sect2">
+<h3 id="_output_2"><a class="anchor" href="#_output_2"></a>Output</h3>
+<div class="table-wrap"><table class="tableblock frame-all grid-all fit-content spread">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Type</strong></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Any</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Attributes Type</strong></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><a href="#SilverlakeResponseAttributes">Silverlake Response Attributes</a></p>
+</div></div></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="sect2">
+<h3 id="_for_configurations_2"><a class="anchor" href="#_for_configurations_2"></a>For Configurations</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#Config">Config</a> &#160;</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_throws_2"><a class="anchor" href="#_throws_2"></a>Throws</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>SILVERLAKE:AUTHENTICATION &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:AUTHORIZATION &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:BUSINESS_RULE &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:CONNECTIVITY &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:NOT_FOUND &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:RETRY_EXHAUSTED &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:RETRYABLE &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:SOAP_FAULT &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:VALIDATION &#160;</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="Inquiry"><a class="anchor" href="#Inquiry"></a>Inquiry</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>&lt;silverlake:inquiry&gt;</code></p>
+</div>
+<div class="paragraph">
+<p>Retrieves a single Silverlake record through a jXchange inquiry service - for example an account balance (AcctBalInq), a customer profile (CustInq) or a loan payoff quote (LnPayoffInq). Choose the jXchange service in Object Type; DataSense then shows the request schema for Request Body and the response schema for the output. The connector adds the jXchange message header set on the configuration and the authentication set on the connection, sends the request, and returns the response body.</p>
+</div>
+<div class="sect2">
+<h3 id="_parameters_5"><a class="anchor" href="#_parameters_5"></a>Parameters</h3>
+<div class="table-wrap"><table class="tableblock frame-all grid-all fit-content spread">
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+<th class="tableblock halign-left valign-top">Default Value</th>
+<th class="tableblock halign-left valign-top">Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Configuration</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">String</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name of the configuration to use.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>x</strong>&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Object Type</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the jXchange service to call, for example AcctBalInq.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>x</strong>&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Request Body</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Any</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the request document for the chosen service, without the SOAP envelope or message header - usually produced with DataWeave (output application/xml).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">#[payload]</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Response Timeout</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Number</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">how long to wait for jXchange to respond. Defaults to the configuration&#8217;s Response Timeout.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Response Timeout Unit</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Enumeration, one of:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>NANOSECONDS</p>
+</li>
+<li>
+<p>MICROSECONDS</p>
+</li>
+<li>
+<p>MILLISECONDS</p>
+</li>
+<li>
+<p>SECONDS</p>
+</li>
+<li>
+<p>MINUTES</p>
+</li>
+<li>
+<p>HOURS</p>
+</li>
+<li>
+<p>DAYS</p>
+</li>
+</ul>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the time unit of responseTimeout. Defaults to the configuration&#8217;s Response Timeout Unit.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Encoding</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the encoding of the request body when it does not declare one (byte-order mark or XML declaration). Defaults to the configuration&#8217;s Encoding, then the application&#8217;s default encoding. jXchange always receives UTF-8.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Config Ref</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>ConfigurationProvider</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name of the configuration to be used to execute this component</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>x</strong>&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Target Variable</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name of a variable on which the operation&#8217;s output will be placed</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Target Value</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An expression that will be evaluated against the operation&#8217;s output and the outcome of that expression will be stored in the target variable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">#[payload]</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Error Mappings</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Array of <a href="#ErrorMapping">Error Mapping</a></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Set of error mappings</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reconnection Strategy</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="ulist">
+<ul>
+<li>
+<p><a href="#Reconnect">Reconnect</a></p>
+</li>
+<li>
+<p><a href="#ReconnectForever">Reconnect Forever</a></p>
+</li>
+</ul>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A retry strategy in case of connectivity errors</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="sect2">
+<h3 id="_output_3"><a class="anchor" href="#_output_3"></a>Output</h3>
+<div class="table-wrap"><table class="tableblock frame-all grid-all fit-content spread">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Type</strong></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Any</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Attributes Type</strong></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><a href="#SilverlakeResponseAttributes">Silverlake Response Attributes</a></p>
+</div></div></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="sect2">
+<h3 id="_for_configurations_3"><a class="anchor" href="#_for_configurations_3"></a>For Configurations</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#Config">Config</a> &#160;</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_throws_3"><a class="anchor" href="#_throws_3"></a>Throws</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>SILVERLAKE:AUTHENTICATION &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:AUTHORIZATION &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:BUSINESS_RULE &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:CONNECTIVITY &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:NOT_FOUND &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:RETRY_EXHAUSTED &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:RETRYABLE &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:SOAP_FAULT &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:VALIDATION &#160;</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="Modification"><a class="anchor" href="#Modification"></a>Modification</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>&lt;silverlake:modification&gt;</code></p>
+</div>
+<div class="paragraph">
+<p>Updates an existing Silverlake record through a jXchange modification service - for example customer details (CustMod) or account settings (AcctMod). Choose the jXchange service in Object Type; DataSense then shows the request schema for Request Body and the response schema for the output. The connector adds the jXchange message header set on the configuration and the authentication set on the connection, sends the request, and returns the response body.</p>
+</div>
+<div class="sect2">
+<h3 id="_parameters_6"><a class="anchor" href="#_parameters_6"></a>Parameters</h3>
+<div class="table-wrap"><table class="tableblock frame-all grid-all fit-content spread">
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+<th class="tableblock halign-left valign-top">Default Value</th>
+<th class="tableblock halign-left valign-top">Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Configuration</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">String</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name of the configuration to use.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>x</strong>&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Object Type</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the jXchange service to call, for example CustMod.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>x</strong>&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Request Body</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Any</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the request document for the chosen service, without the SOAP envelope or message header - usually produced with DataWeave (output application/xml).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">#[payload]</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Response Timeout</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Number</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">how long to wait for jXchange to respond. Defaults to the configuration&#8217;s Response Timeout.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Response Timeout Unit</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Enumeration, one of:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>NANOSECONDS</p>
+</li>
+<li>
+<p>MICROSECONDS</p>
+</li>
+<li>
+<p>MILLISECONDS</p>
+</li>
+<li>
+<p>SECONDS</p>
+</li>
+<li>
+<p>MINUTES</p>
+</li>
+<li>
+<p>HOURS</p>
+</li>
+<li>
+<p>DAYS</p>
+</li>
+</ul>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the time unit of responseTimeout. Defaults to the configuration&#8217;s Response Timeout Unit.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Encoding</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the encoding of the request body when it does not declare one (byte-order mark or XML declaration). Defaults to the configuration&#8217;s Encoding, then the application&#8217;s default encoding. jXchange always receives UTF-8.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Config Ref</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>ConfigurationProvider</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name of the configuration to be used to execute this component</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>x</strong>&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Target Variable</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name of a variable on which the operation&#8217;s output will be placed</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Target Value</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An expression that will be evaluated against the operation&#8217;s output and the outcome of that expression will be stored in the target variable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">#[payload]</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Error Mappings</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Array of <a href="#ErrorMapping">Error Mapping</a></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Set of error mappings</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reconnection Strategy</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="ulist">
+<ul>
+<li>
+<p><a href="#Reconnect">Reconnect</a></p>
+</li>
+<li>
+<p><a href="#ReconnectForever">Reconnect Forever</a></p>
+</li>
+</ul>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A retry strategy in case of connectivity errors</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="sect2">
+<h3 id="_output_4"><a class="anchor" href="#_output_4"></a>Output</h3>
+<div class="table-wrap"><table class="tableblock frame-all grid-all fit-content spread">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Type</strong></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Any</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Attributes Type</strong></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><a href="#SilverlakeResponseAttributes">Silverlake Response Attributes</a></p>
+</div></div></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="sect2">
+<h3 id="_for_configurations_4"><a class="anchor" href="#_for_configurations_4"></a>For Configurations</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#Config">Config</a> &#160;</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_throws_4"><a class="anchor" href="#_throws_4"></a>Throws</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>SILVERLAKE:AUTHENTICATION &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:AUTHORIZATION &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:BUSINESS_RULE &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:CONNECTIVITY &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:NOT_FOUND &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:RETRY_EXHAUSTED &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:RETRYABLE &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:SOAP_FAULT &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:VALIDATION &#160;</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="Reply"><a class="anchor" href="#Reply"></a>Reply</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>&lt;silverlake:reply&gt;</code></p>
+</div>
+<div class="paragraph">
+<p>Sends a reply to a pending wire request through a jXchange reply service - for example WireDrwdwnTrnReply to answer a drawdown request. Choose the jXchange service in Object Type; DataSense then shows the request schema for Request Body and the response schema for the output. The connector adds the jXchange message header set on the configuration and the authentication set on the connection, sends the request, and returns the response body.</p>
+</div>
+<div class="sect2">
+<h3 id="_parameters_7"><a class="anchor" href="#_parameters_7"></a>Parameters</h3>
+<div class="table-wrap"><table class="tableblock frame-all grid-all fit-content spread">
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+<th class="tableblock halign-left valign-top">Default Value</th>
+<th class="tableblock halign-left valign-top">Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Configuration</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">String</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name of the configuration to use.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>x</strong>&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Object Type</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the jXchange service to call, for example WireDrwdwnTrnReply.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>x</strong>&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Request Body</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Any</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the request document for the chosen service, without the SOAP envelope or message header - usually produced with DataWeave (output application/xml).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">#[payload]</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Response Timeout</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Number</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">how long to wait for jXchange to respond. Defaults to the configuration&#8217;s Response Timeout.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Response Timeout Unit</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Enumeration, one of:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>NANOSECONDS</p>
+</li>
+<li>
+<p>MICROSECONDS</p>
+</li>
+<li>
+<p>MILLISECONDS</p>
+</li>
+<li>
+<p>SECONDS</p>
+</li>
+<li>
+<p>MINUTES</p>
+</li>
+<li>
+<p>HOURS</p>
+</li>
+<li>
+<p>DAYS</p>
+</li>
+</ul>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the time unit of responseTimeout. Defaults to the configuration&#8217;s Response Timeout Unit.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Encoding</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the encoding of the request body when it does not declare one (byte-order mark or XML declaration). Defaults to the configuration&#8217;s Encoding, then the application&#8217;s default encoding. jXchange always receives UTF-8.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Config Ref</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>ConfigurationProvider</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name of the configuration to be used to execute this component</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>x</strong>&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Target Variable</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name of a variable on which the operation&#8217;s output will be placed</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Target Value</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An expression that will be evaluated against the operation&#8217;s output and the outcome of that expression will be stored in the target variable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">#[payload]</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Error Mappings</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Array of <a href="#ErrorMapping">Error Mapping</a></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Set of error mappings</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reconnection Strategy</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="ulist">
+<ul>
+<li>
+<p><a href="#Reconnect">Reconnect</a></p>
+</li>
+<li>
+<p><a href="#ReconnectForever">Reconnect Forever</a></p>
+</li>
+</ul>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A retry strategy in case of connectivity errors</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="sect2">
+<h3 id="_output_5"><a class="anchor" href="#_output_5"></a>Output</h3>
+<div class="table-wrap"><table class="tableblock frame-all grid-all fit-content spread">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Type</strong></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Any</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Attributes Type</strong></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><a href="#SilverlakeResponseAttributes">Silverlake Response Attributes</a></p>
+</div></div></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="sect2">
+<h3 id="_for_configurations_5"><a class="anchor" href="#_for_configurations_5"></a>For Configurations</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#Config">Config</a> &#160;</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_throws_5"><a class="anchor" href="#_throws_5"></a>Throws</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>SILVERLAKE:AUTHENTICATION &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:AUTHORIZATION &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:BUSINESS_RULE &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:CONNECTIVITY &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:NOT_FOUND &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:RETRY_EXHAUSTED &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:RETRYABLE &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:SOAP_FAULT &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:VALIDATION &#160;</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="Search"><a class="anchor" href="#Search"></a>Search</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>&lt;silverlake:search&gt;</code></p>
+</div>
+<div class="paragraph">
+<p>Searches Silverlake through a jXchange search service and returns one page of matching records - for example account history (AcctHistSrch) or addresses (AddrSrch). Paging is controlled with MaxRec and Cursor in the request&#8217;s SrchMsgRqHdr; the response carries the cursor for the next page. Choose the jXchange service in Object Type; DataSense then shows the request schema for Request Body and the response schema for the output. The connector adds the jXchange message header set on the configuration and the authentication set on the connection, sends the request, and returns the response body.</p>
+</div>
+<div class="sect2">
+<h3 id="_parameters_8"><a class="anchor" href="#_parameters_8"></a>Parameters</h3>
+<div class="table-wrap"><table class="tableblock frame-all grid-all fit-content spread">
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+<th class="tableblock halign-left valign-top">Default Value</th>
+<th class="tableblock halign-left valign-top">Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Configuration</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">String</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name of the configuration to use.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>x</strong>&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Object Type</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the jXchange service to call, for example AcctHistSrch.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>x</strong>&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Request Body</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Any</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the request document for the chosen service, without the SOAP envelope or message header - usually produced with DataWeave (output application/xml).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">#[payload]</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Response Timeout</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Number</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">how long to wait for jXchange to respond. Defaults to the configuration&#8217;s Response Timeout.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Response Timeout Unit</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Enumeration, one of:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>NANOSECONDS</p>
+</li>
+<li>
+<p>MICROSECONDS</p>
+</li>
+<li>
+<p>MILLISECONDS</p>
+</li>
+<li>
+<p>SECONDS</p>
+</li>
+<li>
+<p>MINUTES</p>
+</li>
+<li>
+<p>HOURS</p>
+</li>
+<li>
+<p>DAYS</p>
+</li>
+</ul>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the time unit of responseTimeout. Defaults to the configuration&#8217;s Response Timeout Unit.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Encoding</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the encoding of the request body when it does not declare one (byte-order mark or XML declaration). Defaults to the configuration&#8217;s Encoding, then the application&#8217;s default encoding. jXchange always receives UTF-8.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Config Ref</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>ConfigurationProvider</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name of the configuration to be used to execute this component</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>x</strong>&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Target Variable</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name of a variable on which the operation&#8217;s output will be placed</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Target Value</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An expression that will be evaluated against the operation&#8217;s output and the outcome of that expression will be stored in the target variable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">#[payload]</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Error Mappings</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Array of <a href="#ErrorMapping">Error Mapping</a></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Set of error mappings</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reconnection Strategy</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="ulist">
+<ul>
+<li>
+<p><a href="#Reconnect">Reconnect</a></p>
+</li>
+<li>
+<p><a href="#ReconnectForever">Reconnect Forever</a></p>
+</li>
+</ul>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A retry strategy in case of connectivity errors</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="sect2">
+<h3 id="_output_6"><a class="anchor" href="#_output_6"></a>Output</h3>
+<div class="table-wrap"><table class="tableblock frame-all grid-all fit-content spread">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Type</strong></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Any</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Attributes Type</strong></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><a href="#SilverlakeResponseAttributes">Silverlake Response Attributes</a></p>
+</div></div></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="sect2">
+<h3 id="_for_configurations_6"><a class="anchor" href="#_for_configurations_6"></a>For Configurations</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#Config">Config</a> &#160;</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_throws_6"><a class="anchor" href="#_throws_6"></a>Throws</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>SILVERLAKE:AUTHENTICATION &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:AUTHORIZATION &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:BUSINESS_RULE &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:CONNECTIVITY &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:NOT_FOUND &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:RETRY_EXHAUSTED &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:RETRYABLE &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:SOAP_FAULT &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:VALIDATION &#160;</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="Validation"><a class="anchor" href="#Validation"></a>Validation</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><code>&lt;silverlake:validation&gt;</code></p>
+</div>
+<div class="paragraph">
+<p>Checks a request against Silverlake&#8217;s business rules through a jXchange validation service without committing it - for example AcctAddValidate before opening an account. Choose the jXchange service in Object Type; DataSense then shows the request schema for Request Body and the response schema for the output. The connector adds the jXchange message header set on the configuration and the authentication set on the connection, sends the request, and returns the response body.</p>
+</div>
+<div class="sect2">
+<h3 id="_parameters_9"><a class="anchor" href="#_parameters_9"></a>Parameters</h3>
+<div class="table-wrap"><table class="tableblock frame-all grid-all fit-content spread">
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+<th class="tableblock halign-left valign-top">Default Value</th>
+<th class="tableblock halign-left valign-top">Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Configuration</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">String</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name of the configuration to use.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>x</strong>&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Object Type</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the jXchange service to call, for example AcctAddValidate.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>x</strong>&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Request Body</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Any</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the request document for the chosen service, without the SOAP envelope or message header - usually produced with DataWeave (output application/xml).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">#[payload]</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Response Timeout</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Number</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">how long to wait for jXchange to respond. Defaults to the configuration&#8217;s Response Timeout.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Response Timeout Unit</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Enumeration, one of:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>NANOSECONDS</p>
+</li>
+<li>
+<p>MICROSECONDS</p>
+</li>
+<li>
+<p>MILLISECONDS</p>
+</li>
+<li>
+<p>SECONDS</p>
+</li>
+<li>
+<p>MINUTES</p>
+</li>
+<li>
+<p>HOURS</p>
+</li>
+<li>
+<p>DAYS</p>
+</li>
+</ul>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the time unit of responseTimeout. Defaults to the configuration&#8217;s Response Timeout Unit.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Encoding</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">the encoding of the request body when it does not declare one (byte-order mark or XML declaration). Defaults to the configuration&#8217;s Encoding, then the application&#8217;s default encoding. jXchange always receives UTF-8.</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Config Ref</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>ConfigurationProvider</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name of the configuration to be used to execute this component</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>x</strong>&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Target Variable</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name of a variable on which the operation&#8217;s output will be placed</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Target Value</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An expression that will be evaluated against the operation&#8217;s output and the outcome of that expression will be stored in the target variable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">#[payload]</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Error Mappings</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Array of <a href="#ErrorMapping">Error Mapping</a></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Set of error mappings</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reconnection Strategy</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="ulist">
+<ul>
+<li>
+<p><a href="#Reconnect">Reconnect</a></p>
+</li>
+<li>
+<p><a href="#ReconnectForever">Reconnect Forever</a></p>
+</li>
+</ul>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A retry strategy in case of connectivity errors</p></td>
+<td class="tableblock halign-left valign-top"></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">&#160;</p></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="sect2">
+<h3 id="_output_7"><a class="anchor" href="#_output_7"></a>Output</h3>
+<div class="table-wrap"><table class="tableblock frame-all grid-all fit-content spread">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Type</strong></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Any</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Attributes Type</strong></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><a href="#SilverlakeResponseAttributes">Silverlake Response Attributes</a></p>
+</div></div></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="sect2">
+<h3 id="_for_configurations_7"><a class="anchor" href="#_for_configurations_7"></a>For Configurations</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#Config">Config</a> &#160;</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_throws_7"><a class="anchor" href="#_throws_7"></a>Throws</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>SILVERLAKE:AUTHENTICATION &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:AUTHORIZATION &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:BUSINESS_RULE &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:CONNECTIVITY &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:NOT_FOUND &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:RETRY_EXHAUSTED &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:RETRYABLE &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:SOAP_FAULT &#160;</p>
+</li>
+<li>
+<p>SILVERLAKE:VALIDATION &#160;</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_types"><a class="anchor" href="#_types"></a>Types</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="Tls"><a class="anchor" href="#Tls"></a>Tls</h3>
+<div class="table-wrap"><table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 25%;">
+<col style="width: 30%;">
+<col style="width: 15%;">
+<col style="width: 10%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-middle">Field</th>
+<th class="tableblock halign-left valign-middle">Type</th>
+<th class="tableblock halign-left valign-middle">Description</th>
+<th class="tableblock halign-left valign-middle">Default Value</th>
+<th class="tableblock halign-left valign-middle">Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Enabled Protocols</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">A comma separated list of protocols enabled for this context.</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Enabled Cipher Suites</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">A comma separated list of cipher suites enabled for this context.</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Trust Store</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p><a href="#TrustStore">Trust Store</a></p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Key Store</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p><a href="#KeyStore">Key Store</a></p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Revocation Check</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="ulist">
+<ul>
+<li>
+<p><a href="#StandardRevocationCheck">Standard Revocation Check</a></p>
+</li>
+<li>
+<p><a href="#CustomOcspResponder">Custom Ocsp Responder</a></p>
+</li>
+<li>
+<p><a href="#CrlFile">Crl File</a></p>
+</li>
+</ul>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="sect2">
+<h3 id="TrustStore"><a class="anchor" href="#TrustStore"></a>Trust Store</h3>
+<div class="table-wrap"><table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 25%;">
+<col style="width: 30%;">
+<col style="width: 15%;">
+<col style="width: 10%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-middle">Field</th>
+<th class="tableblock halign-left valign-middle">Type</th>
+<th class="tableblock halign-left valign-middle">Description</th>
+<th class="tableblock halign-left valign-middle">Default Value</th>
+<th class="tableblock halign-left valign-middle">Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Path</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">The location (which will be resolved relative to the current classpath and file system, if possible) of the trust store.</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Password</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">The password used to protect the trust store.</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Type</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">The type of store used.</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Algorithm</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">The algorithm used by the trust store.</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Insecure</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>Boolean</p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">If true, no certificate validations will be performed, rendering connections vulnerable to attacks. Use at your own risk.</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="sect2">
+<h3 id="KeyStore"><a class="anchor" href="#KeyStore"></a>Key Store</h3>
+<div class="table-wrap"><table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 25%;">
+<col style="width: 30%;">
+<col style="width: 15%;">
+<col style="width: 10%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-middle">Field</th>
+<th class="tableblock halign-left valign-middle">Type</th>
+<th class="tableblock halign-left valign-middle">Description</th>
+<th class="tableblock halign-left valign-middle">Default Value</th>
+<th class="tableblock halign-left valign-middle">Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Path</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">The location (which will be resolved relative to the current classpath and file system, if possible) of the key store.</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Type</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">The type of store used.</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Alias</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">When the key store contains many private keys, this attribute indicates the alias of the key that should be used. If not defined, the first key in the file will be used by default.</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Key Password</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">The password used to protect the private key.</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Password</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">The password used to protect the key store.</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Algorithm</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">The algorithm used by the key store.</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="sect2">
+<h3 id="StandardRevocationCheck"><a class="anchor" href="#StandardRevocationCheck"></a>Standard Revocation Check</h3>
+<div class="table-wrap"><table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 25%;">
+<col style="width: 30%;">
+<col style="width: 15%;">
+<col style="width: 10%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-middle">Field</th>
+<th class="tableblock halign-left valign-middle">Type</th>
+<th class="tableblock halign-left valign-middle">Description</th>
+<th class="tableblock halign-left valign-middle">Default Value</th>
+<th class="tableblock halign-left valign-middle">Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Only End Entities</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>Boolean</p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Only verify the last element of the certificate chain.</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Prefer Crls</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>Boolean</p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Try CRL instead of OCSP first.</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">No Fallback</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>Boolean</p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Do not use the secondary checking method (the one not selected before).</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Soft Fail</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>Boolean</p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Avoid verification failure when the revocation server can not be reached or is busy.</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="sect2">
+<h3 id="CustomOcspResponder"><a class="anchor" href="#CustomOcspResponder"></a>Custom Ocsp Responder</h3>
+<div class="table-wrap"><table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 25%;">
+<col style="width: 30%;">
+<col style="width: 15%;">
+<col style="width: 10%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-middle">Field</th>
+<th class="tableblock halign-left valign-middle">Type</th>
+<th class="tableblock halign-left valign-middle">Description</th>
+<th class="tableblock halign-left valign-middle">Default Value</th>
+<th class="tableblock halign-left valign-middle">Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Url</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">The URL of the OCSP responder.</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Cert Alias</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Alias of the signing certificate for the OCSP response (must be in the trust store), if present.</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="sect2">
+<h3 id="CrlFile"><a class="anchor" href="#CrlFile"></a>Crl File</h3>
+<div class="table-wrap"><table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 25%;">
+<col style="width: 30%;">
+<col style="width: 15%;">
+<col style="width: 10%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-middle">Field</th>
+<th class="tableblock halign-left valign-middle">Type</th>
+<th class="tableblock halign-left valign-middle">Description</th>
+<th class="tableblock halign-left valign-middle">Default Value</th>
+<th class="tableblock halign-left valign-middle">Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Path</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">The path to the CRL file.</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="sect2">
+<h3 id="Reconnection"><a class="anchor" href="#Reconnection"></a>Reconnection</h3>
+<div class="table-wrap"><table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 25%;">
+<col style="width: 30%;">
+<col style="width: 15%;">
+<col style="width: 10%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-middle">Field</th>
+<th class="tableblock halign-left valign-middle">Type</th>
+<th class="tableblock halign-left valign-middle">Description</th>
+<th class="tableblock halign-left valign-middle">Default Value</th>
+<th class="tableblock halign-left valign-middle">Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Fails Deployment</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>Boolean</p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">When the application is deployed, a connectivity test is performed on all connectors. If set to true, deployment will fail if the test doesn&#8217;t pass after exhausting the associated reconnection strategy</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Reconnection Strategy</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="ulist">
+<ul>
+<li>
+<p><a href="#Reconnect">Reconnect</a></p>
+</li>
+<li>
+<p><a href="#ReconnectForever">Reconnect Forever</a></p>
+</li>
+</ul>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">The reconnection strategy to use</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="sect2">
+<h3 id="Reconnect"><a class="anchor" href="#Reconnect"></a>Reconnect</h3>
+<div class="table-wrap"><table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 25%;">
+<col style="width: 30%;">
+<col style="width: 15%;">
+<col style="width: 10%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-middle">Field</th>
+<th class="tableblock halign-left valign-middle">Type</th>
+<th class="tableblock halign-left valign-middle">Description</th>
+<th class="tableblock halign-left valign-middle">Default Value</th>
+<th class="tableblock halign-left valign-middle">Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Frequency</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>Number</p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">How often (in ms) to reconnect</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Blocking</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>Boolean</p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">If false, the reconnection strategy will run in a separate, non-blocking thread</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Count</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>Number</p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">How many reconnection attempts to make</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="sect2">
+<h3 id="ReconnectForever"><a class="anchor" href="#ReconnectForever"></a>Reconnect Forever</h3>
+<div class="table-wrap"><table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 25%;">
+<col style="width: 30%;">
+<col style="width: 15%;">
+<col style="width: 10%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-middle">Field</th>
+<th class="tableblock halign-left valign-middle">Type</th>
+<th class="tableblock halign-left valign-middle">Description</th>
+<th class="tableblock halign-left valign-middle">Default Value</th>
+<th class="tableblock halign-left valign-middle">Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Frequency</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>Number</p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">How often (in ms) to reconnect</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Blocking</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>Boolean</p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">If false, the reconnection strategy will run in a separate, non-blocking thread</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="sect2">
+<h3 id="ExpirationPolicy"><a class="anchor" href="#ExpirationPolicy"></a>Expiration Policy</h3>
+<div class="table-wrap"><table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 25%;">
+<col style="width: 30%;">
+<col style="width: 15%;">
+<col style="width: 10%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-middle">Field</th>
+<th class="tableblock halign-left valign-middle">Type</th>
+<th class="tableblock halign-left valign-middle">Description</th>
+<th class="tableblock halign-left valign-middle">Default Value</th>
+<th class="tableblock halign-left valign-middle">Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Max Idle Time</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>Number</p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">A scalar time value for the maximum amount of time a dynamic configuration instance should be allowed to be idle before it&#8217;s considered eligible for expiration</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Time Unit</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>Enumeration, one of:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>NANOSECONDS</p>
+</li>
+<li>
+<p>MICROSECONDS</p>
+</li>
+<li>
+<p>MILLISECONDS</p>
+</li>
+<li>
+<p>SECONDS</p>
+</li>
+<li>
+<p>MINUTES</p>
+</li>
+<li>
+<p>HOURS</p>
+</li>
+<li>
+<p>DAYS</p>
+</li>
+</ul>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">A time unit that qualifies the maxIdleTime attribute</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="sect2">
+<h3 id="SilverlakeResponseAttributes"><a class="anchor" href="#SilverlakeResponseAttributes"></a>Silverlake Response Attributes</h3>
+<div class="paragraph">
+<p>Attributes returned by every Silverlake operation: the HTTP status code and response headers of the
+jXchange call. Read them in DataWeave as attributes.statusCode and
+attributes.headers['content-type'] (header names are lower-case).</p>
+</div>
+<div class="table-wrap"><table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 25%;">
+<col style="width: 30%;">
+<col style="width: 15%;">
+<col style="width: 10%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-middle">Field</th>
+<th class="tableblock halign-left valign-middle">Type</th>
+<th class="tableblock halign-left valign-middle">Description</th>
+<th class="tableblock halign-left valign-middle">Default Value</th>
+<th class="tableblock halign-left valign-middle">Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Headers</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>Object</p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">HTTP response headers, keyed by lower-case header name.</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Status Code</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>Number</p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">HTTP status code returned by the jXchange endpoint (200 for a successful call).</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="sect2">
+<h3 id="ErrorMapping"><a class="anchor" href="#ErrorMapping"></a>Error Mapping</h3>
+<div class="table-wrap"><table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 25%;">
+<col style="width: 30%;">
+<col style="width: 15%;">
+<col style="width: 10%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-middle">Field</th>
+<th class="tableblock halign-left valign-middle">Type</th>
+<th class="tableblock halign-left valign-middle">Description</th>
+<th class="tableblock halign-left valign-middle">Default Value</th>
+<th class="tableblock halign-left valign-middle">Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Source</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>Enumeration, one of:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>ANY</p>
+</li>
+<li>
+<p>REDELIVERY_EXHAUSTED</p>
+</li>
+<li>
+<p>TRANSFORMATION</p>
+</li>
+<li>
+<p>EXPRESSION</p>
+</li>
+<li>
+<p>SECURITY</p>
+</li>
+<li>
+<p>CLIENT_SECURITY</p>
+</li>
+<li>
+<p>SERVER_SECURITY</p>
+</li>
+<li>
+<p>ROUTING</p>
+</li>
+<li>
+<p>CONNECTIVITY</p>
+</li>
+<li>
+<p>RETRY_EXHAUSTED</p>
+</li>
+<li>
+<p>TIMEOUT</p>
+</li>
+</ul>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Target</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">x</p></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="sect2">
+<h3 id="UsernameAndPassword"><a class="anchor" href="#UsernameAndPassword"></a>Username And Password</h3>
+<div class="paragraph">
+<p>WS-Security UsernameToken authentication. The connector adds the username and password to a
+WS-Security header on every jXchange request.</p>
+</div>
+<div class="table-wrap"><table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 25%;">
+<col style="width: 30%;">
+<col style="width: 15%;">
+<col style="width: 10%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-middle">Field</th>
+<th class="tableblock halign-left valign-middle">Type</th>
+<th class="tableblock halign-left valign-middle">Description</th>
+<th class="tableblock halign-left valign-middle">Default Value</th>
+<th class="tableblock halign-left valign-middle">Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Username</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">WS-Security username issued for jXchange.</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">x</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Password</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">WS-Security password issued for jXchange.</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">x</p></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="sect2">
+<h3 id="Oauth2WithSignedJwt"><a class="anchor" href="#Oauth2WithSignedJwt"></a>Oauth 2 With Signed Jwt</h3>
+<div class="paragraph">
+<p>OAuth2 client credentials with a signed JWT (private_key_jwt). The connector asks the signing
+gateway for a signed client assertion, exchanges it at the token endpoint for an access token, and
+sends the token as Authorization: Bearer on every jXchange call. The token is cached per
+configuration and refreshed before it expires. Client ID, Audience and Gateway URL are required when
+this type is selected; they are checked when the connection is created.</p>
+</div>
+<div class="table-wrap"><table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 25%;">
+<col style="width: 30%;">
+<col style="width: 15%;">
+<col style="width: 10%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-middle">Field</th>
+<th class="tableblock halign-left valign-middle">Type</th>
+<th class="tableblock halign-left valign-middle">Description</th>
+<th class="tableblock halign-left valign-middle">Default Value</th>
+<th class="tableblock halign-left valign-middle">Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Client ID</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">OAuth2 client ID. Required.</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Audience</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">OAuth2 audience; becomes the access token&#8217;s aud claim, which jXchange validates. Required. When Token URL is empty, the token endpoint is the audience followed by /token.</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Token URL</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">OAuth2 token endpoint (HTTPS). Optional; defaults to the audience followed by /token.</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Scope</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">OAuth2 scope requested at the token endpoint.</p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock"><a href="https://jackhenry.com/jx/service-gateway.write" class="bare">https://jackhenry.com/jx/service-gateway.write</a></p></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Assertion TTL (seconds)</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>Number</p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Lifetime, in seconds, of the signed assertion requested from the signing gateway. The token cache follows the expires_in value of the token response, not this setting.</p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">3600</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Token Retrieval</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>Enumeration, one of:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>LAZY</p>
+</li>
+<li>
+<p>BACKGROUND</p>
+</li>
+</ul>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">LAZY obtains and refreshes the token when a request needs it. BACKGROUND obtains it at startup and refreshes it before it expires.</p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">LAZY</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Gateway URL</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Signing gateway endpoint (HTTPS) that issues the signed JWT client assertion. Required.</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Gateway Auth Type</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>One of:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#Basic">Basic</a></p>
+</li>
+<li>
+<p><a href="#Header">Header</a></p>
+</li>
+</ul>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">How the connector authenticates to the signing gateway: HTTP Basic (username and password) or a
+custom HTTP header. Optional; defaults to Basic.</p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Basic</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="sect2">
+<h3 id="Basic"><a class="anchor" href="#Basic"></a>Basic</h3>
+<div class="paragraph">
+<p>HTTP Basic authentication to the signing gateway: the connector sends
+Authorization: Basic with the username and password.</p>
+</div>
+<div class="table-wrap"><table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 25%;">
+<col style="width: 30%;">
+<col style="width: 15%;">
+<col style="width: 10%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-middle">Field</th>
+<th class="tableblock halign-left valign-middle">Type</th>
+<th class="tableblock halign-left valign-middle">Description</th>
+<th class="tableblock halign-left valign-middle">Default Value</th>
+<th class="tableblock halign-left valign-middle">Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Gateway Username</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Username for the signing gateway.</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Gateway Password</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Password for the signing gateway.</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="sect2">
+<h3 id="Header"><a class="anchor" href="#Header"></a>Header</h3>
+<div class="paragraph">
+<p>Custom HTTP header authentication to the signing gateway: the connector adds one header, for example
+an API key header such as X-API-Key or a ready-made Authorization value.</p>
+</div>
+<div class="table-wrap"><table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 25%;">
+<col style="width: 30%;">
+<col style="width: 15%;">
+<col style="width: 10%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-middle">Field</th>
+<th class="tableblock halign-left valign-middle">Type</th>
+<th class="tableblock halign-left valign-middle">Description</th>
+<th class="tableblock halign-left valign-middle">Default Value</th>
+<th class="tableblock halign-left valign-middle">Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Header Name</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Name of the HTTP header sent to the signing gateway, for example X-API-Key.</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Header Value</p></td>
+<td class="tableblock halign-left valign-middle"><div class="content"><div class="paragraph">
+<p>String</p>
+</div></div></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Value of the HTTP header. Supports expressions.</p></td>
+<td class="tableblock halign-left valign-middle"></td>
+<td class="tableblock halign-left valign-middle"></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+<nav class="pager" aria-label="Previous and next page"><a class="prev" href="user-guide.html"><small>Previous</small>&larr; User Guide</a><a class="next" href="release-notes.html"><small>Next</small>Release Notes &rarr;</a></nav>
+</article>
+
+    <footer class="footer">
+      <span>&copy; 2026 API People</span>
+      <a href="https://apipeople.com/">apipeople.com</a>
+      <a href="mailto:support@apipeople.com">support@apipeople.com</a>
+    </footer>
+  </main>
+</div>
+<button class="backtop" type="button" aria-label="Back to top">&uarr;</button>
+<script src="assets/site.js"></script>
+</body>
+</html>
